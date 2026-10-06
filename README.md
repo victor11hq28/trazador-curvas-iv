@@ -20,6 +20,6 @@ El trazador varía la carga del módulo y registra tensión y corriente para obt
 
 ## Referencias 🔗
 
-1. Zhu y Xiao (2020). *A comprehensive review of topologies for photovoltaic I–V curve tracer*. [PDF](docs/estado-del-arte/A%20comprehensive%20review%20of%20topologies%20for%20photovoltaic%20I%E2%80%93V%20curve%20tracer.pdf).
-2. Casado et al. (2022). *Raspberry Pi based photovoltaic I–V curve tracer*. [PDF](docs/estado-del-arte/Raspberry%20Pi%20based%20photovoltaic%20I-V%20curve%20tracer.pdf).
-3. Li et al. (2021). *Fault diagnosis of photovoltaic panels using full I–V characteristics and machine learning techniques*. [PDF](docs/estado-del-arte/Fault%20diagnosis%20of%20photovoltaic%20panels%20using%20full%20I%E2%80%93V%20characteristics%20and%20machine%20learning%20techniques.pdf).
+1. Zhu y Xiao (2020). *A comprehensive review of topologies for photovoltaic I–V curve tracer*. [PDF](docs/Referencias/A%20comprehensive%20review%20of%20topologies%20for%20photovoltaic%20I%E2%80%93V%20curve%20tracer.pdf).
+2. Casado et al. (2022). *Raspberry Pi based photovoltaic I–V curve tracer*. [PDF](docs/Referencias/Raspberry%20Pi%20based%20photovoltaic%20I-V%20curve%20tracer.pdf).
+3. Li et al. (2021). *Fault diagnosis of photovoltaic panels using full I–V characteristics and machine learning techniques*. [PDF](docs/Referencias/Fault%20diagnosis%20of%20photovoltaic%20panels%20using%20full%20I%E2%80%93V%20characteristics%20and%20machine%20learning%20techniques.pdf).
