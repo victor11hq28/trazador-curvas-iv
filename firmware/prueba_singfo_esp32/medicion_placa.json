@@ -1,0 +1,73 @@
+{
+  "estado": "verificada_en_placa",
+  "puerto": "COM5",
+  "chip": "ESP32-D0WD-V3",
+  "CPU_MHz": 240,
+  "flash_bytes": 4194304,
+  "puntos": 40,
+  "entradas": 43,
+  "soportes": 274,
+  "modelo_original_sha256": "3535344b698d61d6ff31366c2396b74f65ee3e14daf50bc63d4a94dc412a2123",
+  "barridos": [
+    {
+      "id": 13,
+      "muestras": 1119,
+      "real": "saludable",
+      "python": "saludable",
+      "esp32": "saludable",
+      "preparacion_us": 667,
+      "inferencia_us": 3081,
+      "Isc_A": 3.131994,
+      "Voc_V": 20.243917
+    },
+    {
+      "id": 14,
+      "muestras": 1383,
+      "real": "sombreado_parcial",
+      "python": "sombreado_parcial",
+      "esp32": "sombreado_parcial",
+      "preparacion_us": 806,
+      "inferencia_us": 3091,
+      "Isc_A": 3.117824,
+      "Voc_V": 19.863718
+    },
+    {
+      "id": 15,
+      "muestras": 1095,
+      "real": "aumento_Rs",
+      "python": "aumento_Rs",
+      "esp32": "aumento_Rs",
+      "preparacion_us": 648,
+      "inferencia_us": 3077,
+      "Isc_A": 3.120366,
+      "Voc_V": 20.243927
+    },
+    {
+      "id": 16,
+      "muestras": 1097,
+      "real": "disminucion_Rsh",
+      "python": "disminucion_Rsh",
+      "esp32": "disminucion_Rsh",
+      "preparacion_us": 653,
+      "inferencia_us": 3083,
+      "Isc_A": 3.113712,
+      "Voc_V": 20.082512
+    }
+  ],
+  "preparacion_barridos_media_us": 693.5,
+  "inferencia_prueba": {
+    "curvas": 240,
+    "coincidencias_python": 240,
+    "media_us": 3076.842,
+    "min_us": 3063,
+    "max_us": 3093
+  },
+  "memoria": {
+    "heap_libre_bytes": 319848,
+    "minimo_heap_bytes": 314084,
+    "bloque_libre_mayor_bytes": 110580,
+    "psram_bytes": 0,
+    "buffers_estaticos_bytes": 12824
+  },
+  "alcance": "Barridos simulados reproducidos en la placa y entradas de prueba preparadas. Latencia y memoria observadas en este firmware de prueba."
+}

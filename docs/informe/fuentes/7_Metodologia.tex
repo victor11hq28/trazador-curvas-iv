@@ -1,0 +1,60 @@
+\section{Metodología y dimensionamiento}
+\subsection{Modelo eléctrico del Singfo SFM85W}
+Se utilizó el circuito de un diodo implementado en MATLAB/Simulink. El ajuste parte de los cuatro valores eléctricos de la etiqueta transcrita para el módulo del SFA 2 del CTIC. Para el caso nominal se adoptaron $G=1000$~W/m$^2$ y $T=25\,^{\circ}$C. Se impusieron las condiciones de cortocircuito, circuito abierto y máxima potencia, junto con $\mathrm{d}(VI)/\mathrm{d}V=0$ en el máximo. Con el factor de idealidad fijado en $n=1$, el ajuste dio los parámetros de la Tabla~\ref{tab:ajuste85}.
+
+\begin{table}[H]\centering
+\caption{Parámetros equivalentes del módulo completo en la referencia nominal.}
+\label{tab:ajuste85}
+\begin{tabular}{@{}lr@{}}\toprule
+Parámetro & Valor ajustado\\ \midrule
+Fotocorriente $I_{ph}$ & 5,34754 A\\
+Corriente de saturación $I_0$ & $4{,}0572\times10^{-10}$ A\\
+Resistencia serie $R_s$ & 0,23850 $\Omega$\\
+Resistencia en paralelo $R_{sh}$ & 72,48865 $\Omega$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+El circuito representa dos subcadenas de 18 celdas en serie, cada una con un diodo de derivación. La división en dos grupos, los diodos y el factor de idealidad son hipótesis. Los cuatro valores de placa no permiten identificar de forma única esos detalles. Para explorar el comportamiento térmico se adoptaron coeficientes relativos de $+0{,}045$, $-0{,}34$ y $-0{,}47$~\% por grado Celsius para $I_{sc}$, $V_{oc}$ y $P_{mp}$, respectivamente, como aproximación de familia. No se midieron dichos coeficientes en el SFM85W.
+
+El modelo realiza una rampa virtual de 0 a 25~V en 1~s. En cada escenario se comprueba la coincidencia temporal de las señales y la igualdad $P=VI$. Se conserva el tramo generador hasta el primer cruce por corriente nula, que se interpola para hallar $V_{oc}$. El archivo de trabajo conserva el barrido original y una representación de 256 posiciones. La entrada de 50 puntos se calcula directamente a partir del barrido original. La fuente controlada del simulador puede recorrer regiones que la carga física no alcanza.
+
+\subsection{Escenarios y separación de los datos}
+Se generaron 300 grupos ambientales con semilla 20261129, irradiancia de referencia entre 400 y 1000~W/m$^2$ y temperatura entre 15 y 55~$^{\circ}$C. Cada grupo contiene cuatro curvas a igual temperatura e irradiancia de referencia.
+\begin{table}[H]\centering\small
+\caption{Una perturbación por curva sobre el mismo grupo ambiental.}
+\begin{tabularx}{\linewidth}{@{}p{4.1cm}Y@{}}\toprule
+Condición & Cambio respecto del modelo de referencia\\ \midrule
+Saludable & Ambas subcadenas reciben $G_{\mathrm{ref}}$.\\
+Sombreado parcial & Una subcadena recibe entre 0,2 y 0,8 veces $G_{\mathrm{ref}}$. La otra conserva la irradiancia de referencia.\\
+Aumento de $R_s$ & Se multiplica $R_s$ por un factor entre 1,25 y 3.\\
+Disminución de $R_{sh}$ & Se multiplica $R_{sh}$ por un factor entre 0,1 y 0,8.\\ \bottomrule
+\end{tabularx}
+\end{table}
+En particular, el factor de sombra indica irradiancia relativa en una subcadena. No equivale al porcentaje de superficie física cubierta.
+
+Se asignaron grupos completos al entrenamiento (180 grupos, 720 curvas), a la validación (60 grupos, 240 curvas) y a la prueba (60 grupos, 240 curvas). Las cuatro curvas de un grupo siempre pertenecen a la misma partición. Esta separación evita compartir una condición ambiental idéntica entre entrenamiento y prueba, aunque todas las curvas provienen del mismo modelo.
+
+\subsection{Selección del clasificador}
+Para cada curva se calcularon 50 corrientes en las posiciones $V_j=jV_{oc}/49$, con $j=0,\ldots,49$. Se agregaron $V_{oc}$, $G_{\mathrm{ref}}$ y la temperatura de módulo. Se estandarizaron las 53 entradas con medias y desviaciones del entrenamiento. Las etiquetas, los identificadores y la severidad de la anomalía se excluyeron de la entrada.
+
+El estudio comparó 40 y 50 posiciones, descriptores eléctricos y transformaciones de la curva. La versión de 40 puntos empató en validación con la de 50 para la máquina de vectores de soporte (SVM) de curva directa. La aplicación final responde al requisito de 50 puntos y emplea la variante correspondiente, con núcleo gaussiano, $C=30$ y $\gamma=0{,}03$. Cada uno de los seis clasificadores por pares emite un voto. Gana la condición con mayor número de votos. La aplicación conserva la curva de entrada separada de la copia remuestreada.
+
+\subsection{Adaptación del barrido al prototipo}
+El procedimiento de De Riso y colaboradores utiliza dos canales analógicos y 128 puntos \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}. El firmware adapta su lógica a dos PWM filtrados. La primera lectura determina $V_{oc}$ con las ramas apagadas. Un pulso separado del MOSFET proporciona una estimación de $I_{sc}$ y permite registrar la tensión residual. Después se desactiva el corto y se adquieren los 48 pares interiores.
+
+Para $N=50$, el algoritmo usa como referencias
+\begin{equation}
+\Delta I=\frac{I_{sc}}{25},\quad \Delta V=\frac{V_{oc}}{25},\quad
+\Delta V_{\mathrm{ext},1}=R_1\Delta I,\quad \Delta V_{\mathrm{ext},2}=\Delta V.
+\end{equation}
+El recorrido parte de circuito abierto. Si el aumento de corriente frente a la caída de tensión supera la pendiente de referencia $I_{sc}/V_{oc}$, avanza la primera rama. En la región de pendiente menor avanza la segunda. A valores nominales se obtienen $0{,}2132$~A y $0{,}86$~V para los intervalos de referencia. El umbral de pendiente es $0{,}248$~A/V.
+
+El modo de 50 lecturas subdivide los pasos en función del margen de mando restante. Si una rama llega a su límite, utiliza el margen de la otra. El modo estricto exige que al menos uno de los dos incrementos alcance el umbral original, por lo que puede descartar intentos o detenerse sin completar 50 puntos. Ambos modos reservan dos posiciones para los extremos. El número de pares no garantiza una cobertura uniforme.
+
+\subsection{Estimación ambiental}
+La celda auxiliar permite estimar la irradiancia sin deducirla de la respuesta del módulo diagnosticado. En la alternativa con INA219 se requiere su corriente $I_a$, la tensión terminal $V_a$ y la temperatura propia $T_a$. Con $u=V_a+I_aR_{s,a}$, la inversión del modelo da
+\begin{align}
+I_{ph,a}&=I_a+I_{0,a}\left[\exp\left(\frac{u}{n_a V_T(T_a)}\right)-1\right]+\frac{u}{R_{sh,a}},\\
+\widehat G&=G_0\,\frac{I_{ph,a}}{I_{ph,0}+\alpha_I(T_a-T_0)}.
+\end{align}
+Los parámetros deben corresponder a la celda auxiliar. El firmware también admite una relación empírica con la tensión acondicionada si se dispone de coeficientes calibrados. La temperatura de la celda y la del módulo cumplen funciones distintas. Sin una estimación válida de irradiancia y sin temperatura de módulo, el visor conserva los puntos y omite el diagnóstico.

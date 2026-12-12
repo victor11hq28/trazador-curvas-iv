@@ -1,0 +1,11 @@
+{
+  "estado": "compilado_cargado_y_verificado_por_http_local",
+  "modelo_sha256": "3535344b698d61d6ff31366c2396b74f65ee3e14daf50bc63d4a94dc412a2123",
+  "bin_sha256": "a1c5e0bf38f0b2ec99670f8b89a130107dd798c7547290d1aba819a50aefa90c",
+  "html_sha256": "d4e23a604c0687280fb43193f18ad9d3c57ec17ab0ea1b1903db1c3e688220c4",
+  "programa_bytes": 1048948,
+  "particion_bytes": 1310720,
+  "ram_estatica_bytes": 60216,
+  "ram_estatica_maxima_bytes": 327680,
+  "evidencia_http_sha256": "fdfb4438050a3e533c80a67c336cdc0684f761d43d533f7f0e3ab9130d624cec"
+}

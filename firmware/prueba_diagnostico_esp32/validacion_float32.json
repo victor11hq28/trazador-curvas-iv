@@ -1,0 +1,73 @@
+{
+  "estado": "completado",
+  "alcance": "Codigo C ejecutado en PC; no mide todavia latencia ni RAM en ESP32.",
+  "matematica_nativa": "exp de Windows redondeada a float32; el target usa expf de newlib. La equivalencia final debe comprobarse tambien en la placa.",
+  "comparacion_por_particion": {
+    "entrenamiento": {
+      "curvas": 1440,
+      "coincidencias_python": 1440,
+      "aciertos_clase_real": 1438
+    },
+    "validacion": {
+      "curvas": 480,
+      "coincidencias_python": 480,
+      "aciertos_clase_real": 480
+    },
+    "prueba": {
+      "curvas": 480,
+      "coincidencias_python": 480,
+      "aciertos_clase_real": 479
+    }
+  },
+  "ids_diferentes_inferencia_float32": [],
+  "barridos_brutos_prueba": {
+    "curvas": 480,
+    "coincidencias_python": 480,
+    "aciertos": 479,
+    "ids_diferentes": []
+  },
+  "demos": [
+    {
+      "id": 1,
+      "prediccion_c": "saludable",
+      "referencia_python": "saludable",
+      "Isc_A": 3.43233323097229,
+      "Voc_V": 40.85768508911133,
+      "Pmp_W": 104.94509887695312
+    },
+    {
+      "id": 2,
+      "prediccion_c": "sombreado_parcial",
+      "referencia_python": "sombreado_parcial",
+      "Isc_A": 3.4310309886932373,
+      "Voc_V": 40.558929443359375,
+      "Pmp_W": 74.73344421386719
+    },
+    {
+      "id": 3,
+      "prediccion_c": "aumento_Rs",
+      "referencia_python": "aumento_Rs",
+      "Isc_A": 3.4254965782165527,
+      "Voc_V": 40.85770797729492,
+      "Pmp_W": 93.27727508544922
+    },
+    {
+      "id": 4,
+      "prediccion_c": "disminucion_Rsh",
+      "referencia_python": "disminucion_Rsh",
+      "Isc_A": 3.4299352169036865,
+      "Voc_V": 40.83237838745117,
+      "Pmp_W": 103.82011413574219
+    }
+  ],
+  "prueba_curva_lineal_y_rechazos": true,
+  "modelo_original_intacto": true,
+  "compilador_nativo": "tmp\\esp32_validacion\\compilador\\tcc\\tcc.exe",
+  "compilador_nativo_sha256": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
+  "codigo_sha256": {
+    "modelo_svm.h": "ed58f1098bbda2edaf4ed659533f601016b899477f1ce2743d7a4ddc29dc9aca",
+    "curvas_demo.h": "06e1ec2622e3e3b355bd9b62690c039e4aaa841a12b533645ff13e0f6245f6e8",
+    "procesamiento_svm.h": "5afed74a8f17dfde90a4b221055bde5acc56b1c6a35770d626fffe325318ab90",
+    "prueba_diagnostico_esp32.ino": "01cdf6d1ac68c0404086cbebb1d1fb150d95d0cbb373aeb6cee3d4a8148a9492"
+  }
+}

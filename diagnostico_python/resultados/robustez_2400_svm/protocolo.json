@@ -1,0 +1,96 @@
+{
+  "datos": "simulacion_tensite\\datos_2400",
+  "modelos_sha256": {
+    "diagnostico_python\\resultados\\dataset_2400\\modelos.joblib": "d0ae5b3a251958581c8e740388a2f4de8a01bc2c742deee4d6bb10b1e150ce58",
+    "diagnostico_python\\resultados\\dataset_2400_rp_gadf\\modelos.joblib": "02fe73f4565876f0500ccacc9b62dc02e273a033ea237266231c19ad18d0c222"
+  },
+  "datos_sha256": {
+    "escenarios.csv": "a6027ed0e7b9c7001fe1f3b65e3bb83277562e971d5cc760beb6590e2243ef1d",
+    "curvas_256_puntos.csv": "f13a9119b67856fe96212a3be86fd347b9822904c116eb28b9a0920f3c632be2",
+    "curvas.mat": "4e0ef1475d59fae24de1e41493cd70d2dd7071e1ac316927efeb2d3ebef7e142"
+  },
+  "codigo_sha256": {
+    "entrenar.py": "b133e65f114bd38f80b5b8bdea4f9abc7675388877b2f30f362f3064350ca979",
+    "diagnosticar.py": "a4e6c0d2caff81df01eb292951f7346465b36c74ca3e0291d503d548c2a39467",
+    "robustez.py": "f98e7f37b61b92cf4cb8735b3e06e63c2927d3434cd72154c5ffb236e96fdc9c"
+  },
+  "semilla": 20261104,
+  "generador": "numpy.default_rng(SeedSequence([semilla, indice_nivel, replica]))",
+  "replicas_ruido": 30,
+  "poblacion": "480 curvas de prueba; 120 por clase y 120 grupos ambientales.",
+  "representaciones": [
+    "descriptores",
+    "curva",
+    "rp",
+    "gadf"
+  ],
+  "modelos": "Cuatro SVM y escaladores congelados, sin PCA ni reajuste.",
+  "niveles": [
+    {
+      "nombre": "nominal",
+      "sigma_I_fraccion_5p81A": 0,
+      "sigma_ganancia_V": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0
+    },
+    {
+      "nombre": "I_0p1pct",
+      "sigma_I_fraccion_5p81A": 0.001,
+      "sigma_ganancia_V": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0
+    },
+    {
+      "nombre": "I_0p5pct",
+      "sigma_I_fraccion_5p81A": 0.005,
+      "sigma_ganancia_V": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0
+    },
+    {
+      "nombre": "I_1pct",
+      "sigma_I_fraccion_5p81A": 0.01,
+      "sigma_ganancia_V": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0
+    },
+    {
+      "nombre": "ambiente",
+      "sigma_I_fraccion_5p81A": 0,
+      "sigma_ganancia_V": 0,
+      "sigma_G_relativa": 0.03,
+      "sigma_T_C": 1
+    },
+    {
+      "nombre": "combinado_bajo",
+      "sigma_I_fraccion_5p81A": 0.001,
+      "sigma_ganancia_V": 0.002,
+      "sigma_G_relativa": 0.01,
+      "sigma_T_C": 0.5
+    },
+    {
+      "nombre": "combinado_medio",
+      "sigma_I_fraccion_5p81A": 0.005,
+      "sigma_ganancia_V": 0.005,
+      "sigma_G_relativa": 0.03,
+      "sigma_T_C": 1
+    },
+    {
+      "nombre": "combinado_alto",
+      "sigma_I_fraccion_5p81A": 0.01,
+      "sigma_ganancia_V": 0.01,
+      "sigma_G_relativa": 0.05,
+      "sigma_T_C": 2
+    }
+  ],
+  "perturbaciones": "I: normal independiente por muestra cruda, sigma=fraccion*5.81 A. V: ganancia normal comun por curva, no ruido independiente de tension. G: error relativo normal por curva. T: error normal por curva en C. Se aplica la misma realizacion a las cuatro representaciones.",
+  "reconstruccion": "Primer cruce I=0 e interpolacion lineal a 256 puntos, sin suavizado. Despues se calculan las cuatro entradas como en entrenamiento. Las curvas rechazadas cuentan como errores sobre las 480 originales.",
+  "limites": "Amplitudes exploratorias, no tolerancias medidas. Se perturban muestras adaptativas de Simulink, no una adquisicion ADC caracterizada. Replicas correlacionadas de las mismas curvas; percentiles no son intervalos de confianza poblacional. Prueba previamente observada. No incluye offsets, cuantizacion ni correlacion temporal del ruido.",
+  "versiones": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.0",
+    "pandas": "3.0.3",
+    "h5py": "3.14.0"
+  }
+}

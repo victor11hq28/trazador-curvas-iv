@@ -1,0 +1,14 @@
+{
+  "estado": "compilado",
+  "placa": "ESP32 clasico ESP32-D0WD-V3, flash de 4 MB",
+  "fqbn": "esp32:esp32:esp32:FlashSize=4M,PartitionScheme=default,PSRAM=disabled",
+  "arduino_cli": "1.5.1",
+  "arduino_esp32": "3.3.10",
+  "programa_bytes": 589140,
+  "particion_aplicacion_bytes": 1310720,
+  "ram_estatica_bytes": 36420,
+  "ram_datos_maxima_bytes": 327680,
+  "cargado_en_placa": false,
+  "ejecutado_en_placa": false,
+  "bin_sha256": "8dadf5752a2ed95526b14700bcdea0b480d91c15fed39f94d1c2055481d78acb"
+}

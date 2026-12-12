@@ -1,0 +1,9 @@
+# Versiones utilizadas para entrenar los modelos del lote de 2400 curvas.
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.9.0
+matplotlib==3.10.9
+joblib==1.5.3
+h5py==3.14.0
+threadpoolctl==3.6.0

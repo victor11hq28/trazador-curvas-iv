@@ -1,0 +1,12 @@
+{
+  "estado": "verificado",
+  "predicciones": 405120,
+  "evaluaciones": 844,
+  "niveles": 8,
+  "representaciones": 4,
+  "modelos_y_datos_intactos": true,
+  "metricas_y_confusiones_recalculadas": true,
+  "sobrescritura_impedida": true,
+  "curvas_originales": 480,
+  "grupos_ambientales": 120
+}

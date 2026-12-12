@@ -1,0 +1,22 @@
+\section{Planteamiento del problema}
+
+El estado del arte revisado en la
+sección~\ref{sec: Estado_de_Arte} presenta distintas alternativas
+para el trazado de curvas I--V, la adquisición de datos y el
+diagnóstico de anomalías. Su integración requiere coordinar la
+etapa de potencia, las mediciones eléctricas y ambientales y el
+procesamiento de las curvas.
+
+Una reducción de potencia puede responder a menor irradiancia, mayor temperatura o una anomalía eléctrica. Además, una carga incapaz de recorrer la curva puede hacer que un módulo en buen estado parezca entregar menos potencia. El problema consiste en distinguir esas causas con un instrumento de bajo costo y reconocer cuándo los datos son insuficientes.
+
+\subsection{Objetivo general}
+Desarrollar un trazador de 50 puntos para el módulo Singfo SFM85W y evaluar en simulación la capacidad de su software para diferenciar el estado saludable, el sombreado parcial, el aumento de resistencia serie y la disminución de resistencia en paralelo.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+\item Dimensionar la doble rama y comparar su corriente disponible con la corriente nominal de máxima potencia del panel.
+\item Integrar el control del ESP32 con la adquisición eléctrica y ambiental y con un visor que conserve los pares originales.
+\item Ajustar en Simulink un modelo del Singfo a los datos de placa y comprobar su respuesta ante cambios de iluminación, temperatura y resistencias internas.
+\item Comparar clasificadores con particiones por condición ambiental y evaluar el modelo de 50 puntos en curvas de prueba.
+\item Determinar qué evidencia falta para verificar la cobertura del barrido y la repetibilidad del diagnóstico en el módulo físico.
+\end{enumerate}

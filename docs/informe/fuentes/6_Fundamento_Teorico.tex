@@ -1,0 +1,860 @@
+% =========================================================
+% 4. FUNDAMENTO TEÓRICO
+% =========================================================
+\section{Fundamento teórico}
+
+\subsection{Modelo del Circuito Equivalente de un Solo Diodo} 
+    
+    Para representar numéricamente la curva I-V bajo diversas condiciones operativas, se utiliza el \textbf{Modelo del Circuito Equivalente de un Solo Diodo} (\textit{Single Diode Model}) \cite{pvpmc2014singlediode, desoto2006five}. Aplicando la Ley de Corrientes de Kirchhoff al circuito equivalente, la ecuación de Shockley ($I_D$) y la corriente de fuga por resistencia en paralelo ($I_{sh} = \frac{V + I R_s}{R_{sh}}$), se obtiene la ecuación gobernante implícita que relaciona la fotocorriente ($I_L$), la corriente del diodo por voltaje ($I_D$) y la corriente de fuga ($I_{sh}$)\cite{pvpmc2014singlediode}: 
+     
+    \begin{equation} 
+    I = I_L - I_0 \left[ \exp\left(\frac{q(V + I R_s)}{n k T_c}\right) - 1 \right] - \frac{V + I R_s}{R_{sh}} 
+    \end{equation} 
+    
+    Para $N_s$ celdas idénticas conectadas en serie bajo iluminación y temperatura uniformes, la ecuación se formula como \cite{pvpmc2014singlediode}: 
+    \begin{equation} 
+        I_M = I_L - I_0 \left[ \exp\left(\frac{V_M + I_M N_s R_s}{n N_s V_T}\right) - 1 \right] - \frac{V_M + I_M N_s R_s}{N_s R_{sh}} 
+    \end{equation}
+    donde $V_T = \frac{k T_c}{q}$ representa el voltaje térmico celular, $I_{L}$ es la fotocorriente; $I_0$, la corriente de saturación; $n$, el factor de idealidad; $N_s$, las celdas en serie; $T_c$, su temperatura en kelvin; $k$, la constante de Boltzmann; y $q$, la carga elemental. Las resistencias $R_s$ y $R_{sh}$ representan pérdidas en serie y fugas del módulo producto de interconexiones entre materiales e internas de la celda (recombinaciones y unión p-n) que degradan sustancialmente el factor de forma ($FF$) y reducen la eficiencia del dispositivo \cite{honsberg2014pveducation, smets2014solar}:
+    
+    \subsection{Parámetros Característicos de la Curva I-V} La caracterización del rendimiento eléctrico de una celda o módulo fotovoltaico se realiza a partir de cinco parámetros fundamentales extraídos directamente de la curva I-V \cite{honsberg2014pveducation, smets2014solar}: \begin{enumerate} 
+    
+    \item \textbf{Corriente de Cortocircuito ($I_{sc}$ / $J_{sc}$):} Es la corriente máxima que entrega el dispositivo cuando el voltaje entre sus terminales es cero ($V = 0$). En condiciones ideales, $I_{sc}$ equivale a la fotocorriente ($I_L$), dependiendo directamente del flujo de fotones incidentes, la irradiancia y las propiedades ópticas del material \cite{honsberg2014pveducation}. 
+    
+    \item \textbf{Voltaje de Circuito Abierto ($V_{oc}$):} Es la diferencia de potencial máxima que entrega el dispositivo cuando la corriente hacia el circuito externo es nula ($I = 0$). En una celda idealizada, despreciando las fugas en paralelo, se obtiene \begin{equation} V_{oc} = \frac{n k T}{q} \ln\left(\frac{I_L}{I_0} + 1\right) \end{equation} Dado que $I_0$ depende fuertemente de los mecanismos de recombinación, $V_{oc}$ constituye una medida directa de la calidad de la unión p-n \cite{smets2014solar}. 
+    
+    \item \textbf{Punto de Máxima Potencia (MPP $P_{mp}, V_{mp}, I_{mp}$):} Corresponde a las coordenadas de voltaje ($V_{mp}$) y corriente ($I_{mp}$) sobre la curva I-V donde la potencia extraída $P = V \times I$ alcanza su valor máximo ($P_{mp} = V_{mp} \cdot I_{mp}$) \cite{honsberg2014pveducation}. 
+    
+    \item \textbf{Factor de Forma (\textit{Fill Factor}, $FF$):} Es un parámetro adimensional que mide la "cuadratura" de la curva I-V \cite{green1981solar}. Representa la relación entre el área del rectángulo de máxima potencia y el área formada por el producto de $V_{oc}$ e $I_{sc}$: \begin{equation} FF = \frac{P_{mp}}{V_{oc} \cdot I_{sc}} = \frac{V_{mp} \cdot I_{mp}}{V_{oc} \cdot I_{sc}} \end{equation} 
+    
+    \item \textbf{Eficiencia de Conversión ($\eta$):} Representa la fracción de la potencia radiante incidente ($P_{in}$) que el dispositivo convierte exitosamente en energía eléctrica útil bajo condiciones de prueba estándar (STC: AM1.5, $1000\text{ W/m}^2$, $25^\circ\text{C}$) \cite{honsberg2014pveducation, smets2014solar}: \begin{equation} 
+    \eta = \frac{P_{mp}}{P_{in}} = \frac{V_{oc} \cdot I_{sc} \cdot FF}{P_{in}} 
+    \end{equation} 
+    \end{enumerate}
+ 
+     \subsection{Influencia de las Condiciones Ambientales} Las características eléctricas varían de forma dinámica según la irradiancia ($G_M$) y la temperatura de la celda ($T_c$) \cite{king2004sandia, honsberg2014pveducation}: \begin{itemize} 
+         \item \textbf{Irradiancia ($G_M$):} La fotocorriente $I_L$ e $I_{sc}$ varían de forma directamente proporcional a la irradiancia incidente. Por su parte, $V_{oc}$ experimenta un crecimiento logarítmico frente a aumentos en la iluminación \cite{king2004sandia}. 
+         \item \textbf{Temperatura ($T_c$):} El aumento de temperatura reduce levemente el $E_g$, produciendo un pequeño incremento en $I_{sc}$ ($\approx +0.06\%/\text{°C}$ en silicio). Sin embargo, la temperatura eleva exponencialmente la concentración intrínseca de portadores ($n_i$) e $I_0$, ocasionando una fuerte caída lineal en $V_{oc}$ ($\approx -2.2\text{ mV/°C}$ en c-Si) \cite{honsberg2014pveducation}. En consecuencia, la potencia máxima $P_{mp}$ y la eficiencia disminuyen linealmente con la temperatura ($\approx -0.4\%$ a $-0.5\%/\text{°C}$) \cite{king2004sandia, smets2014solar}. 
+    \end{itemize}
+
+\subsubsection{Celda fotovoltaica como sensor de irradiancia}
+\label{sec:fundamento_celda_irradiancia}
+
+La relación aproximadamente proporcional entre la corriente de
+cortocircuito y la irradiancia permite utilizar una celda fotovoltaica
+como elemento sensor. Esta aproximación requiere considerar la
+temperatura y las condiciones de iluminación del dispositivo
+\cite{honsberg2014pveducation,desoto2006five}.
+
+Para aprovechar esta relación, interesa que la celda auxiliar opere
+cerca del cortocircuito. Sin embargo, el shunt de medición, los cables,
+las conexiones y cualquier carga adicional introducen una caída de
+tensión que modifica su punto de operación. Por tanto, la corriente
+medida, $I_{\mathrm{aux}}$, no puede identificarse automáticamente
+como $I_{sc}$; debe comprobarse que el efecto de la carga sea
+suficientemente pequeño en las condiciones de trabajo.
+
+El INA219 permite medir la caída de tensión en un shunt y obtener
+una indicación de corriente mediante la escala configurada
+\cite{irr_ti_ina219}. La verificación de este canal eléctrico y la
+calibración del conjunto como sensor de irradiancia cumplen funciones
+diferentes: la primera comprueba la medición de corriente y tensión;
+la segunda establece su relación con una irradiancia de referencia.
+
+La respuesta también depende de la distribución espectral de la
+radiación, debido a que la sensibilidad de la celda varía con la
+longitud de onda \cite{irr_sandia_spectral}. Asimismo, deben
+considerarse el ángulo de incidencia, la suciedad y la uniformidad
+de iluminación. Estas condiciones pueden modificar la relación
+entre la corriente adquirida y la irradiancia que se busca estimar.
+
+La temperatura de la celda auxiliar, $T_{\mathrm{aux}}$, corresponde
+al elemento sensor y debe distinguirse de la temperatura del módulo
+ensayado, $T_{\mathrm{mod}}$. La primera permitirá evaluar la
+influencia térmica sobre la estimación de irradiancia, mientras
+que la segunda se utilizará para interpretar la curva I--V del
+módulo.
+
+\subsubsection{Modelo de calibración y fuentes de incertidumbre}
+\label{sec:fundamento_calibracion_irradiancia}
+
+La caracterización permite describir la respuesta del sensor y sus
+límites de operación. La calibración establece la relación entre
+sus indicaciones y los valores proporcionados por un instrumento
+de referencia, considerando las incertidumbres asociadas.
+La estimación de irradiancia se obtiene al aplicar esa relación
+a nuevas lecturas.
+
+Como modelo inicial se evaluará una relación lineal entre la
+corriente de la celda auxiliar y la irradiancia:
+
+\begin{equation}
+    \widehat{G}=aI_{\mathrm{aux}}+b,
+    \label{eq:irr_lineal}
+\end{equation}
+
+donde $\widehat{G}$ es la irradiancia estimada en
+$\mathrm{W\,m^{-2}}$, $I_{\mathrm{aux}}$ es la corriente en A,
+$a$ tiene unidades de $\mathrm{W\,m^{-2}\,A^{-1}}$ y
+$b$ se expresa en $\mathrm{W\,m^{-2}}$. Esta relación empírica requiere una calibración independiente. En el prototipo se considera también la inversión de la ecuación de un diodo, descrita en la metodología.
+
+Si los ensayos muestran una dependencia térmica relevante,
+podrá evaluarse una corriente corregida a una temperatura
+de referencia:
+
+\begin{equation}
+    I_{\mathrm{corr}}=
+    \frac{I_{\mathrm{aux}}}
+    {1+\alpha_I(T_{\mathrm{aux}}-T_0)},
+    \qquad
+    \widehat{G}=aI_{\mathrm{corr}}+b,
+    \label{eq:irr_termica}
+\end{equation}
+
+donde $\alpha_I$ es el coeficiente relativo de temperatura de
+la corriente, expresado en $\mathrm{K^{-1}}$, y $T_0$ es la
+temperatura de referencia declarada. El coeficiente deberá
+proceder de información aplicable a la celda utilizada o de
+ensayos propios. Los valores generales indicados para el silicio
+no se adoptarán automáticamente como coeficientes del sensor.
+
+La incertidumbre de la irradiancia estimada deberá considerar
+el instrumento de referencia, la medición eléctrica y térmica,
+la repetibilidad y el ajuste del modelo. También se examinarán
+las diferencias de exposición y respuesta temporal entre los
+sensores, así como la influencia espectral y angular.
+Los errores observados durante la validación permitirán evaluar
+el modelo, pero no sustituirán por sí solos el análisis de
+incertidumbre.
+
+IEC 60904-2 aborda los dispositivos fotovoltaicos de referencia,
+mientras que IEC 60904-4 trata los procedimientos para establecer
+la trazabilidad de su calibración
+\cite{irr_iec60904_2,irr_iec60904_4}. Sus alcances proporcionan
+referencias para documentar el sensor y la comparación, sin
+atribuir al prototipo un cumplimiento normativo todavía no
+demostrado.
+
+La relación de conversión tendrá un dominio de aplicación definido
+por las condiciones verificadas de irradiancia, temperatura,
+montaje e iluminación. Su uso fuera de ese dominio requerirá
+una evaluación adicional.
+    
+\subsection{Transistores Darlington}
+Es una configuración compuesta por dos transistores bipolares de unión (BJT), cuyo funcionamiento depende del movimiento de electrones y huecos, conectados en cascada en un mismo chip o circuito, donde la corriente emitida por el primer transistor se inyecta directamente en la base del segundo de tal forma que la corriente de la base controle su comportamiento. Posee una ganancia de corriente ultra alta producto del acoplamiento de dos transistores BJT. De esta forma, si definimos la ganancia equivalente con respecto a la corriente total de colector, obtenemos \cite{Electrónica_Teoría_de_circuitos}:
+\begin{equation}\label{eq: darlington_gain_0}
+    \beta_D=\beta_1\beta_2+\beta_1+\beta_2
+\end{equation}
+
+En caso que los términos lineales sean muy pequeños en comparación al producto, la ecuación \ref{eq: darlington_gain_0} se puede aproximar a:
+
+\begin{equation} \label{eq: darlington_gain}
+    \beta_D = \beta_1 \cdot \beta_2
+\end{equation}
+donde $\beta_1$ y $\beta_2$ son las ganancias de los transistores acoplados \cite{Electrónica_Teoría_de_circuitos}.
+
+Esto permite controlar corrientes elevadas de colector de varios amperios a partir de corrientes de base sumamente pequeñas (del orden de microamperios a miliamperios) proporcionadas por el circuito de control y posee alta impedancia de entrada ($Z_{in}$), la cual evita cargar o distorsionar señales analógicas \cite{Electrónica_Teoría_de_circuitos}.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\textwidth]{images/circuito_darlington.png}
+        \caption{
+            Estructura de transistor Darlington
+            \cite{Electrónica_Teoría_de_circuitos}.
+        }
+        \label{fig:c_darlington}
+    \end{figure}
+
+    de este análisis, se pueden obtener otras propiedades como \cite{Electrónica_Teoría_de_circuitos}:
+
+    \begin{equation}
+        V_{BE,D}=V_{BE1}+V_{BE2} \approx 1.4 V
+    \end{equation}
+    \begin{equation}\label{eq:base_darlington}
+        I_B\approx\frac{I_C}{\beta_D}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $V_{BE,D}$: voltaje base-emisor.
+        \item $I_B$ Corriente en la base.
+        \item $I_C$ Corriente entrante al colector.
+    \end{itemize}
+    además, existe una caída de tensión entre el colector y emisor ($V_{CE}$) de uno o varios voltios cuando se emplea como interruptor en encendido \cite{Electrónica_Teoría_de_circuitos}.
+    
+\subsubsection{Regiones de funcionamiento} \label{sec: reg_darlington}
+
+A igual que un transistor BJT, presenta las regiones de corte ($I_C \approx 0 A$) y de saturación ($V_{CE}$ entre 1 y 2V). La diferencia es que está compuesto por dos transistores y presenta dos uniones base-emisor en su trayectoria de entrada. Esto queda en función de la corriente de la base ($I_B$), voltaje colector-emisor ($V_{CE}$) y la temperatura \cite{Electrónica_Teoría_de_circuitos, darlington}.
+
+\begin{enumerate}
+    \item \textbf{Región de corte ($I_C \approx 0 A$)}
+
+    En la región de corte, la señal de entrada no proporciona las condiciones necesarias para que los transistores conduzcan de forma significativa \cite{Electrónica_Teoría_de_circuitos}.
+    
+    Idealmente:
+    \begin{equation}
+        I_B\approx0 \And I_C\approx0
+    \end{equation}
+    
+    Por tanto, la carga no recibe corriente apreciable a través del Darlington. Actúa como interruptor en apagado \cite{Electrónica_Teoría_de_circuitos}.
+    
+    En la práctica existe una pequeña corriente de fuga, cuyo valor depende de la tensión, la temperatura y las características del dispositivo \cite{Electrónica_Teoría_de_circuitos}.
+    
+    
+    \item \textbf{Región activa}
+    
+    En la región activa, los transistores pueden amplificar la corriente. Para el Darlington:
+    \begin{equation} \label{eq:I_ganancia}
+        I_C\approx\beta_D I_B
+    \end{equation}
+    donde \(\beta_D\) representa la ganancia equivalente de la configuración \cite{Electrónica_Teoría_de_circuitos}.
+    
+    En esta región, la corriente de salida depende de la señal de entrada y de las condiciones de polarización. Esto permite utilizar el Darlington en circuitos amplificadores \cite{Electrónica_Teoría_de_circuitos}.
+    
+    \item \textbf{Región de saturación}
+    
+    En saturación, el Darlington está encendido y se utiliza para permitir el paso de corriente a través de una carga. En este estado, la corriente queda determinada principalmente por la alimentación, la carga y la caída de tensión del dispositivo. Por ejemplo, si una carga resistiva \(R_L\) está conectada en serie con el Darlington \cite{Electrónica_Teoría_de_circuitos}:
+    \begin{equation}
+        I_C\approx\frac{V_{CC}-V_L-V_{CE(sat)}}{R_L}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item \(V_{CC}\): tensión de alimentación.
+        \item \(V_L\): caída de tensión adicional en la carga, si existe.
+        \item \(V_{CE(sat)}\): tensión colector-emisor en saturación.
+        \item \(R_L\): resistencia de carga.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{images/curva_darlington.png}
+        \caption{
+            Curva de operación de un transistor BJT (equivalente a un Darlington de menor ganancia). Se observa en el punto B la región de operación de comportamiento aproximadamente lineal
+            \cite{Electrónica_Teoría_de_circuitos}.
+        }
+        \label{fig:curva_darlington}
+    \end{figure}
+
+\subsubsection{Tipos de polaridad}
+Existen dos tipos de polaridad: NPN y PNP.
+\begin{itemize}
+    \item \textbf{Darlington NPN:}
+
+    Está constituido por dos transistores NPN. Generalmente, se activa cuando la base del primer transistor alcanza una tensión suficientemente positiva respecto a su emisor. Es habitual utilizarlo como interruptor de lado bajo (low-side switch): la carga se conecta entre la alimentación positiva y el colector del Darlington, mientras que el emisor final se conecta al retorno o tierra del circuito \cite{Electrónica_Teoría_de_circuitos}.
+
+    \item \textbf{Darlington PNP:}
+
+    Está constituido por dos transistores PNP.
+    Su funcionamiento presenta polaridades opuestas a las de la configuración NPN: se activa cuando su base se encuentra suficientemente negativa respecto al emisor. Puede utilizarse para controlar cargas desde el lado positivo de la alimentación, en configuraciones conocidas como interruptores de lado alto (high-side switches) \cite{Electrónica_Teoría_de_circuitos}.
+    
+    La elección entre NPN y PNP depende de la polaridad de la alimentación, la señal de control y la forma en que se desea conectar la carga \cite{Electrónica_Teoría_de_circuitos}.
+\end{itemize}
+
+\subsection{Transistores MOSFET}
+Un transistort MOSFET es un tipo de transistor FET que utiliza un campo eléctrico para controlar la conductividad de un canal semiconductor pero que, a diferencia de este, un MOSFET presenta una capa dieléctrica la cual cambia el comportamiento del transistor \cite{Electrónica_Teoría_de_circuitos}. 
+\subsubsection{Estructura de MOSFET}
+Un MOSFET de canal N tipo enriquecimiento presenta la siguiente estructura:
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{images/estructura_MOSFET.png}
+        \caption{
+            Estructura interna de un transistor MOSFET de canal N tipo enriquecimiento. Se observa un canal $n$ adyacente a la capa dielectrica que permite la conducción de corriente
+            \cite{Electrónica_Teoría_de_circuitos}.
+        }
+        \label{fig:estruct_mosfet}
+    \end{figure}
+    
+\begin{itemize}
+    \item \textbf{Sustrato de tipo P:} constituye la base semiconductora.
+    \item \textbf{Fuente y drenador de tipo N+ (S y D):} son regiones fuertemente dopadas que permiten establecer los contactos eléctricos.
+    \item \textbf{Óxido de compuerta:} es una capa aislante situada sobre la superficie del semiconductor.
+    \item \textbf{Compuerta (G):} es el electrodo al que se aplica la tensión de control.
+\end{itemize}
+
+Los electrones se desplazan físicamente desde la fuente hacia el drenador, mientras que la corriente convencional \(I_D\) se considera dirigida del drenador hacia la fuente. Los electrones tienen una movilidad generalmente superior a la de los huecos en silicio, lo que favorece el uso de MOSFET de canal N en numerosas aplicaciones de conmutación. El MOSFET de canal P presenta el mismo mecanismo que su análogo N a través de voltajes inversos \cite{Electrónica_Teoría_de_circuitos}.
+
+\subsubsection{Regiones de funcionamiento}
+
+El comportamiento de este transistor depende fuertemente en cómo cambia la corriente de drenador al variar las tensiones puerta-fuente \(V_{GS}\) y  drenador-fuente \(V_{DS}\). Para un \textbf{MOSFET en enriquecimiento} se tiene las siguientes regiones \cite{Electrónica_Teoría_de_circuitos}.
+\begin{enumerate}
+    \item \textbf{Región de corte ($V_{GS}<V_{TH}$)}
+    
+    También conocido como la región de apagado. En el modelo ideal, el canal no está formado y la corriente de drenador es $I_D\approx 0$. El transistor se comporta aproximadamente como un interruptor abierto entre drenador y fuente. En un dispositivo real puede existir corriente subumbral, así como corrientes de fuga \cite{Electrónica_Teoría_de_circuitos}.
+
+    \item \textbf{Región óhmica o de triodo ($V_{GS}>V_{TH} \And 0\leq V_{DS}<V_{GS}-V_{TH}$)}
+    
+    Cuando la tensión de compuerta supera el umbral, se forma el canal. Si la tensión drenador-fuente es suficientemente pequeña, el canal se mantiene presente a lo largo de toda su longitud. En esta región, la corriente de drenador puede aproximarse mediante \cite{Electrónica_Teoría_de_circuitos}:
+    \begin{equation}
+        I_D=k_n\left[
+        (V_{GS}-V_{TH})V_{DS}
+        -\frac{V_{DS}^{2}}{2}
+        \right]
+    \end{equation}
+    
+    donde:
+    \begin{itemize}
+        \item \(I_D\): corriente de drenador.
+        \item \(V_{GS}\): tensión compuerta-fuente.
+        \item \(V_{DS}\): tensión drenador-fuente.
+        \item \(V_{TH}\): tensión umbral.
+        \item \(k_n\): parámetro tecnológico del transistor.
+    \end{itemize}
+    
+    Esta expresión corresponde al modelo cuadrático ideal de un MOSFET de canal largo, sin considerar efectos de segundo orden. Cuando \(V_{DS}\) es pequeño, el término cuadrático tiene poca influencia y podemos aproximar \cite{Electrónica_Teoría_de_circuitos}:
+    \begin{equation}
+        I_D\approx k_n(V_{GS}-V_{TH})V_{DS}
+    \end{equation}
+    Para un \(V_{GS}\) fijo, la corriente es aproximadamente proporcional a \(V_{DS}\). El MOSFET se comporta, por tanto, como una resistencia controlada por la tensión de compuerta \cite{Electrónica_Teoría_de_circuitos}. 
+    
+    En un MOSFET real de potencia, el valor relevante es la resistencia de conducción especificada por el fabricante, \(R_{DS(on)}\), que depende de las condiciones de funcionamiento y de la temperatura \cite{Electrónica_Teoría_de_circuitos}.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{images/MOSFET_enrich.png}
+        \caption{
+            Transistor MOSFET en estado enriquecido
+            \cite{Electrónica_Teoría_de_circuitos}.
+        }
+        \label{fig:enr_mosfet}
+    \end{figure}
+    
+    \item \textbf{Región de saturación ($V_{DS}\geq V_{GS}-V_{TH}$)}
+    
+    Si seguimos aumentando \(V_{DS}\), llega un momento en que la tensión local entre la compuerta y el canal, cerca del drenador, deja de ser suficiente para mantener el canal fuertemente invertido en ese extremo \cite{Electrónica_Teoría_de_circuitos}.
+    
+    La corriente de drenador se aproxima entonces mediante \cite{Electrónica_Teoría_de_circuitos}:
+    \begin{equation}
+        I_D=\frac{k_n}{2}(V_{GS}-V_{TH})^2
+    \end{equation}
+    Esto nos dice que la corriente en esta región depende fuertemente del exceso  $V_{OV}=V_{GS}-V_{TH}$
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{images/MOSFET_empobre.png}
+        \caption{
+            Transistor MOSFET en estado empobrecido
+            \cite{Electrónica_Teoría_de_circuitos}.
+        }
+        \label{fig:emp_mosfet}
+    \end{figure}
+   
+\end{enumerate}
+
+Para un \textbf{MOSFET en empobrecimiento}, el voltaje umbral cae en un valor negativo, por lo que el canal N prevalece a $V_{BS} = 0$ \cite{Electrónica_Teoría_de_circuitos}.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\textwidth]{images/MOSFET_curve.png}
+        \caption{
+            Características de drenaje de un MOSFET tipo enriquecimiento de canal N con $VT = 2 V y k = 0.278\times 10^3 A/V^2$ 
+            \cite{Electrónica_Teoría_de_circuitos}.
+        }
+        \label{fig:curve_mosfet}
+    \end{figure}
+    
+\subsection{Acondicionador de carga variable}
+
+ El circuito básico de la carga variable utiliza una configuración de pares de transistores bipolares de unión (BJT/Darlington) donde la corriente extraída del módulo fotovoltaico ($I_{PV}$) se regula linealmente mediante una tensión analógica de control ($V_{EXT}$ o $V_{DAC}$) \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer, Enhanced_Photovoltaic_Panel_Diagnostics}.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{images/una_rama.png}
+        \caption{
+            Esquemático básico de una carga variable \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}.
+        }
+        \label{fig:una_rama_base}
+    \end{figure}
+
+ Al aplicar la Ley de Voltajes de Kirchhoff en el bucle de entrada de la rama \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer, Enhanced_Photovoltaic_Panel_Diagnostics}: 
+ \begin{equation}
+    V_{E2} = V_{EXT} + V_{EB1} - V_{BE2} 
+ \end{equation}
+ Donde $V_{E2}$ es la tensión en el emisor del transistor $Q_2$, $V_{EXT}$ es la tensión analógica de control aplicada entre la base y el colector de $Q_1$, $V_{EB1}$ es la caída emisor-base de $Q_1$ (PNP) y $V_{BE2}$ es la caída base-emisor de $Q_2$ (NPN).
+ 
+ Bajo la condición de que ambos transistores son idénticos y operan en la región activa directa, sus tensiones base-emisor se cancelan mutuamente ($V_{EB1} \approx V_{BE2}$). Por lo tanto, la tensión de control $V_{EXT}$ se aplica virtualmente de forma directa a través de la resistencia de carga $R$ \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer, Enhanced_Photovoltaic_Panel_Diagnostics}:
+
+ \begin{equation}
+     V_{E2} \approx V_{EXT}
+ \end{equation}
+ 
+ Considerando que la ganancia de corriente directa $\alpha_F$ del transistor es cercana a la unidad, la corriente de emisor $I_{E2}$ es igual a la corriente extraída del panel ($I_{PV}$) \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer, Enhanced_Photovoltaic_Panel_Diagnostics}: 
+
+ \begin{equation}
+     I_{PV} = \frac{V_{EXT}}{R}
+ \end{equation}
+ 
+ De esta relación se deduce que la sensibilidad de control de la corriente respecto al voltaje analógico aplicado viene dada por \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer, Enhanced_Photovoltaic_Panel_Diagnostics}:
+ \begin{equation}
+     \frac{\partial I_{PV}}{\partial V_{EXT}} = \frac{1}{R}
+ \end{equation}
+
+ \subsection{Acondicionador de doble rama}
+
+ Una curva I–V típica presenta dos regiones geométricas claramente diferenciadas: una rama vertical (de alto voltaje y variación abrupta de corriente entre $V_{oc}$ y el MPP) y una rama horizontal (de corriente casi constante y amplia variación de voltaje entre el MPP y $I_{sc}$). Si se empleara una única rama con resistencia $R$ fija, los puntos de medición se acumularían masivamente en la rama vertical y quedarían desérticos en la rama horizontal. Para resolver esto, el circuito extiende su topología conectando \textbf{dos ramas lineales en paralelo}. Se emplean transistores Darlington ($Q_{11}/Q_{21}$ NPN y $Q_{12}/Q_{22}$ PNP) para garantizar una ganancia de corriente ultra alta, de acuerdo con la ecuación \ref{eq:I_ganancia} y una elevada impedancia de entrada que no cargue el circuito de control. La división de la carga en dos ramas permite repartir la disipación de potencia entre los transistores y las resistencias $R_1$ y $R_2$, reduciendo el gradiente de temperatura en los semiconductores \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.6\textwidth]{images/dos_ramas.png}
+        \caption{
+            Esquemático básico de una carga variable de doble rama con una rama adicional MOSFET \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}.
+        }
+        \label{fig:una_rama}
+    \end{figure}
+
+ La corriente total del generador fotovoltaico es la suma directa de las corrientes impuestas por cada rama \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}: 
+ 
+ 
+ $$I_{PV} = I_1 + I_2 = \frac{V_{DAC1}}{R_1} + \frac{V_{DAC2}}{R_2}$$
+ 
+ donde $V_{DAC1}$ y $V_{DAC2}$ son las tensiones analógicas independientes generadas por el microcontrolador mediante un convertidor DAC de doble canal.
+ 
+ Al fijar una relación de resistencias de $R_2 = 10 \cdot R_1$ (por ejemplo, $R_1 = 1\,\Omega$ y $R_2 = 10\,\Omega$) \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}:
+ \begin{itemize}
+     \item \textbf{Rama 1 ($Leg\,1$):} Al tener una resistencia menor ($R_1$), genera escalones de corriente gruesos ($\Delta I_1 = \frac{\Delta V_{DAC1}}{R_1}$), siendo la encargada de barrer rápidamente la rama vertical.
+     \item \textbf{Rama 2 ($Leg\,2$):} Al tener una resistencia diez veces mayor ($R_2 = 10 R_1$), su sensibilidad es diez veces más fina ($\Delta I_2 = \frac{\Delta I_1}{10}$). Actúa como un término de perturbación de alta resolución ideal para recorrer la rama horizontal.
+ \end{itemize}
+
+ \subsubsection{Rama de cortocircuito \texorpdfstring{($M_{sc}$)}{(Msc)}}
+ 
+ Cuando la curva I–V se aproxima a la condición de cortocircuito ($I_{sc}$), los transistores Darlington entran en la región de saturación. Debido a su tensión de saturación colector-emisor ($V_{CE,sat}$) relativamente grande, tal como se mencionó en la sección \ref{sec: reg_darlington}, y a la caída en la resistencia de carga, el voltaje mínimo que puede alcanzar la carga activa es \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}: 
+
+ \begin{equation}
+     V_{PV,min} = V_{CE,sat} + R \cdot I_{PV} 
+ \end{equation}
+ 
+ Para superar esta limitación física y registrar el valor real de $I_{sc}$, se añade en paralelo una rama con un MOSFET de potencia ($M_{sc}$) de ultrabaja resistencia en encendido ($R_{DS(on)} \sim \text{pocos m}\Omega$). Al encender $M_{sc}$ durante la lectura del extremo de cortocircuito, el voltaje del panel cae a: 
+
+ \begin{equation}
+     V_{PV,min} = R_{DS(on)} \cdot I_{sc} \approx 0\text{ V}
+ \end{equation}
+
+ \subsubsection{Circuito de Desconexión Activa (\textit{In-Situ / On-Line})}
+ Para permitir la inspección individual de un módulo sin apagar la planta ni desensamblar la cadena (string), el equipo de referencia de De Riso y colaboradores incorpora un MOSFET de desacople ($M_{DISC}$) en serie y un diodo de bypass ($D_{BYP}$) en paralelo con la cadena \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}:
+ \begin{itemize}
+     \item Operación Normal: $M_{DISC}$ se mantiene encendido ($ON$), conduciendo la corriente habitual de la cadena ($I_C$) a través del módulo bajo prueba.
+ 
+     \item Fase de Medición: El microcontrolador apaga $M_{DISC}$ ($OFF$), aislando al módulo bajo prueba. 
+ \end{itemize}
+ 
+ La corriente de la cadena se desvía automáticamente a través del diodo $D_{BYP}$, permitiendo la caracterización en línea de los otros módulos. Esta función queda fuera del montaje de banco del presente trabajo.
+
+
+%
+
+\subsection{Diagnóstico de anomalías mediante curvas I--V y aprendizaje automático}
+\label{sec:fundamento_diagnostico}
+
+El diagnóstico mediante curvas I--V relaciona el estado del módulo con
+sus parámetros eléctricos y con la distribución de pendientes, rodillas
+y escalones de la curva. Una disminución de potencia puede deberse a
+cambios ambientales o a una anomalía; por ello, el análisis debe
+considerar la irradiancia y la temperatura junto con la información
+eléctrica. Además, reconocer una desviación respecto del estado
+saludable y determinar su tipo son problemas de clasificación con
+distinto nivel de dificultad
+\cite{Fault_diagnosis_of_photovoltaic_panels_using_full_I_V_characteristics_and_machine_learning,Assessment_of_machine_learning_and_ensemble_methods_for_fault_diagnosis}.
+
+\subsubsection{Manifestación de las condiciones estudiadas}
+\label{sec:fundamento_condiciones}
+
+La condición saludable sirve como referencia para comparar curvas
+obtenidas bajo condiciones ambientales equivalentes. En un módulo
+uniformemente iluminado, la curva presenta una región de corriente
+aproximadamente constante y una caída pronunciada al aproximarse al
+circuito abierto. El diagnóstico busca reconocer modificaciones de
+este comportamiento asociadas con las condiciones de estudio.
+
+\begin{itemize}
+    \item \textbf{Estado saludable.}
+    Corresponde al comportamiento esperado para la irradiancia y
+    temperatura consideradas. Una reducción de potencia causada
+    únicamente por una menor irradiancia o una mayor temperatura
+    no constituye por sí sola una falla.
+
+    \item \textbf{Sombreado parcial.}
+    Se produce cuando las celdas o grupos de celdas reciben
+    irradiancias diferentes. En una conexión en serie, los grupos
+    sombreados pueden limitar la corriente y quedar polarizados en
+    inversa. Los diodos de bypass proporcionan un camino alternativo
+    de conducción y limitan la tensión inversa sobre el grupo
+    protegido. Cuando se activan, cambia la contribución de voltaje
+    del grupo y pueden aparecer escalones en la curva I--V y varios
+    máximos locales en la curva P--V. Su posición y magnitud dependen
+    de la intensidad y distribución de la sombra y de la conexión
+    de los diodos.
+
+    \item \textbf{Aumento de resistencia serie.}
+    Incrementa la caída de tensión y las pérdidas resistivas cuando
+    circula corriente. Su efecto suele observarse en la rodilla y
+    en la región de alta tensión, con una disminución del factor
+    de forma y de la potencia máxima. Puede representar efectos
+    eléctricos de contactos o interconexiones deteriorados.
+
+    \item \textbf{Disminución de resistencia paralelo.}
+    Incrementa la corriente de fuga y modifica la pendiente de la
+    región próxima al cortocircuito. Dependiendo de su severidad,
+    también reduce el factor de forma, la potencia máxima y el
+    voltaje de circuito abierto.
+\end{itemize}
+
+La Figura~\ref{fig:diag_anomalias_fuente} ilustra cómo cambia la forma
+de las curvas al variar la severidad de estas condiciones. Los casos
+PS y PS2 corresponden a patrones de sombreado del arreglo estudiado
+por Li y colaboradores; ambos pertenecen aquí a la condición general
+de sombreado parcial. Las curvas representan un arreglo de la fuente,
+por lo que sus valores de voltaje, corriente y resistencias no se
+adoptan como especificaciones del módulo del proyecto.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{li2021_fig4_anomalias.png}
+    \caption{Variación de curvas I--V ante sombreado parcial y cambios
+    resistivos de distinta severidad. Reproducida de Li y
+    colaboradores, Fig.~4
+    \cite{Fault_diagnosis_of_photovoltaic_panels_using_full_I_V_characteristics_and_machine_learning}.
+    Resultados publicados del arreglo de los autores.}
+    \label{fig:diag_anomalias_fuente}
+\end{figure}
+
+Las resistencias equivalentes describen un comportamiento eléctrico,
+pero su variación no identifica por sí sola una causa material única.
+También pueden existir condiciones con parámetros característicos
+semejantes y diferencias en la forma de la curva. Esto justifica
+comparar representaciones resumidas con información del perfil
+remuestreado
+\cite{Fault_diagnosis_of_photovoltaic_panels_using_full_I_V_characteristics_and_machine_learning}.
+
+\subsubsection{Preprocesamiento y remuestreo}
+\label{sec:fundamento_preparacion}
+
+El preprocesamiento prepara las curvas para que sus características
+puedan compararse. Comprende la revisión de unidades, el orden de los
+puntos y la disponibilidad de las variables ambientales. Los registros
+incompletos o las simulaciones sin convergencia requieren identificarse
+antes de formar las entradas del clasificador.
+
+La corrección ambiental estima una curva en condiciones de referencia
+a partir de una curva obtenida con otra irradiancia y temperatura.
+Su fiabilidad depende de los coeficientes utilizados y del estado del
+dispositivo. Los métodos que funcionan para módulos saludables pueden
+introducir errores al aplicarse a curvas degradadas. Otra forma de
+considerar el ambiente consiste en incorporar irradiancia y temperatura
+como características del diagnóstico
+\cite{A_robust_I_V_curve_correction_procedure_for_degraded_photovoltaic_modules}.
+
+El remuestreo expresa las curvas mediante una cantidad común de
+puntos. Por ejemplo, para distribuir $N$ voltajes entre cero y el
+voltaje de circuito abierto de cada curva puede utilizarse:
+
+\begin{equation}
+    V_j=\frac{j-1}{N-1}V_{oc},
+    \qquad j=1,\ldots,N,\qquad N>1.
+    \label{eq:diag_malla_remuestreo}
+\end{equation}
+
+En este caso, cada posición corresponde a la misma fracción de
+$V_{oc}$. Debe conservarse el valor de $V_{oc}$ como característica
+adicional para mantener la información de amplitud del eje de voltaje.
+Si se utiliza una malla de voltaje absoluto compartida, debe definirse
+cómo tratar los puntos que queden fuera del intervalo de cada curva.
+
+Entre dos muestras consecutivas $(V_a,I_a)$ y $(V_b,I_b)$, la corriente
+de un punto intermedio puede estimarse por interpolación lineal:
+
+\begin{equation}
+    I(V_j)=I_a+
+    \frac{I_b-I_a}{V_b-V_a}(V_j-V_a),
+    \qquad V_a\leq V_j\leq V_b,\quad V_b>V_a.
+    \label{eq:diag_interpolacion}
+\end{equation}
+
+La Figura~\ref{fig:diag_remuestreo_fuente} presenta este principio.
+Una resolución insuficiente puede ocultar escalones o cambios de
+pendiente; aumentar excesivamente el número de puntos incrementa
+la dimensión de entrada y el procesamiento. La selección debe equilibrar
+la conservación de la forma y el costo computacional
+\cite{Feature_extraction_and_fault_diagnosis_of_photovoltaic_array_based_on_current_voltage_conversion}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.43\linewidth]{ding2024_fig10_remuestreo.png}
+    \caption{Procedimiento de remuestreo mediante selección de voltajes
+    e interpolación de corriente. Reproducido de Ding y colaboradores,
+    Fig.~10
+    \cite{Feature_extraction_and_fault_diagnosis_of_photovoltaic_array_based_on_current_voltage_conversion}.}
+    \label{fig:diag_remuestreo_fuente}
+\end{figure}
+
+El escalamiento ajusta el rango numérico de las características.
+Una transformación al intervalo $[-1,1]$ para los valores utilizados
+en su ajuste es:
+
+\begin{equation}
+    \widetilde{x}_j=
+    2\frac{x_j-x_{j,\min}}{x_{j,\max}-x_{j,\min}}-1,
+    \qquad x_{j,\max}>x_{j,\min}.
+    \label{eq:diag_escalamiento}
+\end{equation}
+
+Los límites se calculan por característica con el conjunto de
+entrenamiento y se conservan al procesar validación y prueba. El
+escalamiento evita que las diferencias de unidades dominen las
+distancias o el ajuste de ciertos modelos. La corrección ambiental
+y el escalamiento numérico cumplen funciones diferentes: la primera
+estima otra condición de operación; el segundo cambia la escala de
+las entradas \cite{pitfalls}.
+
+\subsubsection{Representaciones de entrada al diagnóstico}
+\label{sec:fundamento_representaciones}
+
+Una representación por parámetros resume los extremos de la curva,
+su punto de máxima potencia y su factor de forma. Junto con las
+variables ambientales, un vector posible es:
+
+\begin{equation}
+    \mathbf{x}_{p}=
+    [I_{sc},V_{oc},I_{mp},V_{mp},P_{mp},FF,G_M,T_c]^{\mathsf{T}}.
+    \label{eq:diag_vector_parametros}
+\end{equation}
+
+Esta descripción es compacta y facilita relacionar las decisiones
+con magnitudes eléctricas. Sin embargo, dos curvas con parámetros
+semejantes pueden presentar escalones o pendientes diferentes.
+La representación directa conserva el perfil remuestreado:
+
+\begin{equation}
+    \mathbf{x}_{IV}=
+    [I(V_1),I(V_2),\ldots,I(V_N)]^{\mathsf{T}}.
+    \label{eq:diag_vector_curva}
+\end{equation}
+
+El vector puede acompañarse de irradiancia, temperatura y $V_{oc}$,
+según la malla utilizada. La expresión curva completa se refiere a
+este perfil discretizado: el detalle conservado depende de la
+resolución del remuestreo. Su mayor dimensión puede aportar información
+de forma y también aumentar la redundancia entre puntos próximos
+\cite{Fault_diagnosis_of_photovoltaic_panels_using_full_I_V_characteristics_and_machine_learning}.
+
+La elección de características condiciona qué diferencias puede
+aprender el modelo. Las magnitudes calculadas desde una curva medida
+son entradas disponibles para el diagnóstico; los valores internos
+impuestos en una simulación sirven para definir el escenario y sus
+etiquetas. Utilizar resistencias como entradas experimentales requeriría
+estimarlas desde los datos y considerar la incertidumbre de esa
+estimación.
+
+\subsubsection{Clasificación supervisada y familias de modelos}
+\label{sec:fundamento_clasificacion}
+
+El aprendizaje supervisado ajusta una regla de clasificación a partir
+de ejemplos cuyo estado es conocido. El conjunto de datos se expresa
+como:
+
+\begin{equation}
+    \mathcal{D}=\{(\mathbf{x}_i,y_i)\}_{i=1}^{M},
+    \qquad \widehat{y}=f_{\theta}(\mathbf{x}),
+    \label{eq:diag_clasificador}
+\end{equation}
+
+donde $M$ es la cantidad de curvas, $\mathbf{x}_i$ su representación,
+$y_i$ la clase conocida y $\theta$ los parámetros aprendidos.
+Para las condiciones del proyecto puede adoptarse $y_i\in\{0,1,2,3\}$,
+asignando $0$ al estado saludable, $1$ al sombreado parcial, $2$ al
+aumento de $R_s$ y $3$ a la disminución de $R_{sh}$. Las etiquetas
+identifican categorías sin establecer un orden entre ellas.
+
+La Figura~\ref{fig:diag_binaria_multiclase} muestra que separar dos
+grupos y distinguir varios tipos de falla requieren fronteras de
+decisión diferentes. En este proyecto, la clasificación multiclase
+es el objetivo principal; la detección saludable/anómalo se obtiene
+de forma complementaria agrupando las tres condiciones anómalas.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{mellit2022_fig8_clasificacion.png}
+    \caption{Ejemplo de clasificación (a) binaria y (b) multiclase
+    en el espacio de características $V_{oc}$--$I_{sc}$. Reproducido
+    de Mellit y Kalogirou, Fig.~8
+    \cite{Assessment_of_machine_learning_and_ensemble_methods_for_fault_diagnosis}.
+    Las clases corresponden al estudio citado y no a las cuatro
+    condiciones propuestas para este proyecto.}
+    \label{fig:diag_binaria_multiclase}
+\end{figure}
+
+Las siguientes familias permiten construir clasificadores con distintos
+mecanismos de decisión. Su descripción establece alternativas
+teóricas; la selección requiere una comparación sobre los datos del
+problema \cite{james2023islp,bishop2006prml}.
+
+\paragraph{Redes neuronales artificiales (ANN).}
+Una neurona combina sus entradas mediante pesos y un sesgo, y aplica
+una función de activación. Al organizar varias capas pueden aprenderse
+relaciones no lineales entre la forma de la curva y su clase. Para
+$K$ clases, una salida habitual es la función \textit{softmax}:
+
+\begin{equation}
+    p_k=\frac{\exp(z_k)}{\sum_{\ell=1}^{K}\exp(z_{\ell})},
+    \qquad \widehat{y}=\operatorname*{arg\,max}_{k}p_k,
+    \label{eq:diag_softmax}
+\end{equation}
+
+donde $z_k$ es la activación final para la clase $k$. Los pesos se
+ajustan minimizando una función de pérdida. La cantidad de capas,
+neuronas y regularización influye en la capacidad de ajuste y en
+el riesgo de sobreajuste.
+
+\paragraph{Máquinas de vectores de soporte (SVM).}
+Buscan fronteras con un margen amplio entre clases, permitiendo
+penalizar los errores de clasificación. Los kernels representan
+relaciones no lineales sin construir explícitamente todas las
+características transformadas. La clasificación multiclase puede
+combinar decisiones binarias, por ejemplo mediante comparaciones
+uno contra uno. La regularización y el kernel controlan la
+complejidad de la frontera.
+
+\paragraph{Árboles de decisión (DT).}
+Dividen sucesivamente el espacio de características mediante reglas
+sobre las entradas y asignan clases en sus hojas. Una medida de
+impureza utilizada para seleccionar divisiones es el índice Gini:
+
+\begin{equation}
+    \mathcal{G}=1-\sum_{k=1}^{K}p_k^2,
+    \label{eq:diag_gini}
+\end{equation}
+
+donde $p_k$ es aquí la proporción de ejemplos de la clase $k$ en
+el nodo. La profundidad y la cantidad mínima de muestras por hoja
+limitan el ajuste a particularidades del entrenamiento.
+
+\paragraph{Bosques aleatorios (RF).}
+Combinan varios árboles entrenados con remuestreos de las muestras y
+subconjuntos aleatorios de características en las divisiones. La
+predicción se obtiene agregando sus decisiones. Esta diversidad
+reduce la dependencia entre árboles y la variabilidad de la
+predicción respecto de un árbol individual.
+
+\paragraph{Vecinos más cercanos (kNN).}
+Asignan una clase a partir de las etiquetas de los ejemplos más
+próximos al vector analizado. Con distancia euclidiana, la proximidad
+entre dos vectores de $d$ características se calcula como:
+
+\begin{equation}
+    D(\mathbf{x},\mathbf{x}_i)=
+    \sqrt{\sum_{j=1}^{d}(x_j-x_{ij})^2}.
+    \label{eq:diag_distancia}
+\end{equation}
+
+La cantidad de vecinos regula la sensibilidad a variaciones locales.
+El escalamiento es relevante porque las características de mayor
+rango numérico pueden dominar la distancia.
+
+\paragraph{Clasificadores bayesianos ingenuos (NBC).}
+Aplican la regla de Bayes suponiendo independencia condicional entre
+características dada la clase. La decisión se expresa como:
+
+\begin{equation}
+    \widehat{y}=\operatorname*{arg\,max}_{k}
+    \left[P(y=k)\prod_{j=1}^{d}p(x_j\mid y=k)\right].
+    \label{eq:diag_bayes}
+\end{equation}
+
+Las distribuciones condicionales describen cada característica dentro
+de una clase. La hipótesis de independencia simplifica el cálculo,
+aunque puntos próximos de una curva I--V pueden estar correlacionados
+\cite{james2023islp,bishop2006prml}.
+
+\subsubsection{Entrenamiento, validación y generalización}
+\label{sec:fundamento_entrenamiento}
+
+El entrenamiento ajusta parámetros del modelo; la validación permite
+comparar configuraciones y seleccionar hiperparámetros; y la prueba
+estima el desempeño final sobre muestras independientes. Los
+hiperparámetros controlan la estructura o el proceso de ajuste, como
+la profundidad de un árbol, la cantidad de vecinos o la
+regularización de una SVM \cite{james2023islp,crossvalidation}.
+
+El sobreajuste aparece cuando el modelo reproduce particularidades
+del entrenamiento que no se mantienen en curvas nuevas. La validación
+cruzada alterna particiones para comparar configuraciones. En cada
+partición, las transformaciones que aprenden de los datos deben
+ajustarse únicamente con la parte utilizada para entrenar
+\cite{crossvalidation,pitfalls}.
+
+La independencia también depende del origen de las muestras. Las
+variantes de un mismo escenario, incluidas versiones con ruido,
+deben permanecer en un único conjunto para evitar que la evaluación
+se beneficie de curvas casi idénticas a las de entrenamiento.
+La prueba experimental permite examinar la transferencia desde las
+simulaciones al módulo físico, dentro de las condiciones representadas.
+
+\subsubsection{Métricas, robustez y costo computacional}
+\label{sec:fundamento_evaluacion}
+
+La matriz de confusión organiza los resultados por clase real y
+predicha. Cada elemento $C_{ab}$ cuenta las muestras de la clase
+real $a$ asignadas a la clase $b$. La diagonal contiene los aciertos;
+los restantes elementos identifican qué condiciones se confunden.
+Para $K$ clases, la exactitud global es:
+
+\begin{equation}
+    \mathrm{Exactitud}=\frac{\sum_{k=1}^{K}C_{kk}}
+    {\sum_{a=1}^{K}\sum_{b=1}^{K}C_{ab}}.
+    \label{eq:diag_exactitud}
+\end{equation}
+
+Para una clase $k$, los verdaderos positivos $TP_k$ son los ejemplos
+correctamente asignados a ella; los falsos positivos $FP_k$ pertenecen
+a otras clases pero se asignan a $k$; y los falsos negativos $FN_k$
+pertenecen a $k$ pero se asignan a otra clase. La precisión, la
+sensibilidad o \textit{recall}, y la puntuación F1 se definen como:
+
+\begin{align}
+    \mathrm{Precision}_k&=\frac{TP_k}{TP_k+FP_k},
+    \label{eq:diag_precision}\\
+    \mathrm{Sensibilidad}_k&=\frac{TP_k}{TP_k+FN_k},
+    \label{eq:diag_sensibilidad}\\
+    F1_k&=\frac{2TP_k}{2TP_k+FP_k+FN_k}.
+    \label{eq:diag_f1}
+\end{align}
+
+Estas expresiones se utilizan cuando sus denominadores son distintos
+de cero. La sensibilidad mide qué proporción de una condición se
+reconoce; la precisión, qué proporción de las predicciones de esa
+condición es correcta. F1 combina ambas. El promedio macro asigna
+el mismo peso a cada clase:
+
+\begin{equation}
+    F1_{\mathrm{macro}}=\frac{1}{K}\sum_{k=1}^{K}F1_k.
+    \label{eq:diag_f1_macro}
+\end{equation}
+
+La exactitud global debe acompañarse de métricas por condición, ya
+que un valor elevado puede coexistir con dificultades para reconocer
+una anomalía específica
+\cite{Assessment_of_machine_learning_and_ensemble_methods_for_fault_diagnosis,james2023islp}.
+
+La robustez describe la estabilidad del diagnóstico frente al error
+aleatorio y ruido en tensión y corriente. Un modelo aditivo es:
+
+\begin{equation}
+    V_m=V+\varepsilon_V,
+    \qquad I_m=I+\varepsilon_I,
+    \label{eq:diag_ruido}
+\end{equation}
+
+donde $V_m$ e $I_m$ son los valores utilizados por el diagnóstico y
+$\varepsilon_V$, $\varepsilon_I$ representan los errores añadidos.
+Comparar las métricas con diferentes niveles de ruido permite
+estudiar la estabilidad de las fronteras de clasificación. También
+deben considerarse las diferencias entre los parámetros del modelo
+y el comportamiento del módulo físico
+\cite{Fault_diagnosis_of_photovoltaic_panels_using_full_I_V_characteristics_and_machine_learning}.
+
+El costo computacional distingue el entrenamiento del procesamiento
+de curvas nuevas. Este último comprende la preparación de las
+entradas y la clasificación. Su duración depende de la cantidad de
+puntos, las características, el modelo y el equipo utilizado. La
+evaluación conjunta de exactitud, reconocimiento por clase,
+robustez y tiempo permite comparar las alternativas de diagnóstico.
+

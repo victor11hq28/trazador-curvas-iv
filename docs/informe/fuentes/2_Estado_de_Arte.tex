@@ -1,0 +1,398 @@
+% =========================================================
+% 2. ESTADO DEL ARTE
+% =========================================================
+\section{Estado del arte}\label{sec: Estado_de_Arte}
+
+\subsection{Topología y arquitectura de carga y hardware}
+
+El acondicionador de potencia constituye el núcleo del trazador I--V.
+Su función es modificar la condición de operación del módulo mediante
+una variación de la impedancia de carga
+\cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer}.
+
+Entre las alternativas estudiadas se encuentran la carga resistiva
+variable, la carga capacitiva, la carga electrónica y los convertidores
+DC--DC
+\cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer}.
+
+\begin{enumerate}
+
+    \item \textbf{Carga resistiva variable.}
+
+    Utiliza bancos de resistencias pasivas conmutadas por relés o
+    semiconductores, variando la carga mediante una secuencia determinada
+    por una computadora
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Design_and_Development_of_Low_Cost_Portable_On_Field_I_V_Curve}.
+
+    Aunque es simple y de bajo costo, puede presentar barridos lentos,
+    pérdidas por disipación térmica y una distribución desigual de los
+    puntos de medición, con zonas poco representadas cerca de $V_{oc}$.
+    Estas características condicionan su aplicación según los requisitos
+    del trazador
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Illumination_aware_low_cost_I_V_tracer,Enhanced_Photovoltaic_Panel_Diagnostics}.
+
+    \item \textbf{Carga capacitiva.}
+
+    Emplea un capacitor, supercapacitor o banco de capacitores inicialmente
+    descargados. Durante la carga, el punto de operación del módulo
+    recorre su característica I--V, con tiempos de barrido inferiores a
+    un segundo en las implementaciones reportadas
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Design_and_Development_of_Low_Cost_Portable_On_Field_I_V_Curve}.
+
+    Es una alternativa para mediciones rápidas en exteriores, pero
+    requiere considerar el tamaño y costo de los capacitores para altas
+    tensiones, la resistencia serie equivalente (ESR), la aproximación
+    al cortocircuito y el ancho de banda del sistema de adquisición
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Design_and_Development_of_Low_Cost_Portable_On_Field_I_V_Curve}.
+
+    \item \textbf{Carga electrónica con transistores MOSFET/BJT.}
+
+    Utiliza transistores MOSFET, BJT o pares Darlington para establecer
+    una carga controlada por tensión o corriente. La excitación puede
+    obtenerse mediante señales PWM filtradas o mediante un convertidor
+    digital--analógico (DAC)
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Implementation_of_a_plug_and_play_I_V_curve_tracer_dedicated_to_characterization_and_diagnosis,Enhanced_Photovoltaic_Panel_Diagnostics}.
+
+    Las implementaciones revisadas permiten barridos rápidos y alta
+    resolución. Sus limitaciones incluyen la disipación de potencia en
+    el transistor y la dificultad de representar uniformemente toda la
+    curva. También deben considerarse los errores próximos a $I_{sc}$
+    y $V_{oc}$
+    \cite{Enhanced_Photovoltaic_Panel_Diagnostics,Implementation_of_a_plug_and_play_I_V_curve_tracer_dedicated_to_characterization_and_diagnosis,A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}.
+
+    Para mejorar la distribución de los puntos se han desarrollado cargas
+    activas lineales de doble rama con transistores Darlington. Una rama
+    de menor resistencia permite recorrer la región vertical y otra de
+    mayor resistencia representa la región horizontal. Una rama
+    adicional con un MOSFET permite aproximarse al cortocircuito del
+    módulo
+    \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer,Enhanced_Photovoltaic_Panel_Diagnostics}.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{AP_Doble_Rama.png}
+        \caption{
+            Circuito de carga electrónica de doble rama
+            \cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}.
+        }
+        \label{fig:doble_rama}
+    \end{figure}
+
+    \item \textbf{Convertidores DC--DC.}
+
+    Mediante el control del ciclo de trabajo de señales PWM, estos
+    convertidores modifican la impedancia equivalente vista por el
+    módulo. Entre las configuraciones estudiadas se encuentran
+    buck--boost, Ćuk, Zeta y SEPIC
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Design_and_Development_of_Low_Cost_Portable_On_Field_I_V_Curve}.
+
+    Su aplicación exige considerar la cobertura del intervalo de
+    operación, la velocidad y el rizado introducido por la conmutación.
+    Este último requiere filtrado para evitar que degrade la precisión
+    de la adquisición
+    \cite{Comparison_Study_of_Converter_Based_I_V_Tracers_in_Photovoltaic_Power_Systems,A_novel_and_low-cost_mechanism,A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer}.
+
+    Las topologías buck y boost presentan limitaciones para cubrir por
+    sí solas los extremos próximos al cortocircuito y al circuito
+    abierto. Por ello se estudian configuraciones derivadas de
+    buck--boost
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer}.
+
+    En los análisis dinámicos revisados se reportan tiempos de
+    asentamiento en cortocircuito de $0.264\,\mathrm{s}$ para Ćuk y
+    SEPIC, frente a $8.447\,\mathrm{s}$ para buck--boost y Zeta.
+    Estos resultados corresponden a las condiciones evaluadas en
+    dichos estudios. También se consideran las capacitancias de
+    entrada, el rizado, la polaridad de salida y el esfuerzo de
+    corriente en inductores y capacitores
+    \cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Comparison_Study_of_Converter_Based_I_V_Tracers_in_Photovoltaic_Power_Systems}.
+
+    \begin{figure}[htbp]
+        \centering
+
+        \begin{subfigure}[b]{0.45\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{AP_Boost_Buck.png}
+            \caption{Boost--buck.}
+            \label{fig:boost_buck}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.45\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{AP_Cuk.png}
+            \caption{Ćuk.}
+            \label{fig:cuk}
+        \end{subfigure}
+
+        \par\medskip
+
+        \begin{subfigure}[b]{0.45\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{AP_SEPIC.png}
+            \caption{SEPIC.}
+            \label{fig:sepic}
+        \end{subfigure}
+
+        \caption{
+            Circuitos convertidores DC--DC y batería
+            \cite{Comparison_Study_of_Converter_Based_I_V_Tracers_in_Photovoltaic_Power_Systems}.
+        }
+        \label{fig:convertidores}
+    \end{figure}
+
+\end{enumerate}
+
+En la literatura también se presentan implementaciones con plataformas
+de acceso abierto y tecnologías de comunicación IoT.
+
+Los sistemas basados en Raspberry Pi se utilizan para gestionar el
+barrido, almacenar datos y presentar las curvas mediante interfaces
+locales
+\cite{Raspberry_Pi_based_photovoltaic_I_V_curve_tracer,Design_and_Development_of_Low_Cost_Portable_On_Field_I_V_Curve,Implementation_of_a_plug_and_play_I_V_curve_tracer_dedicated_to_characterization_and_diagnosis}.
+
+Se reportan prototipos basados en Raspberry Pi 4B y el instrumento USB
+Digilent Analog Discovery 2, con un costo declarado de
+$1151.85$~\texteuro{}
+\cite{Raspberry_Pi_based_photovoltaic_I_V_curve_tracer}.
+También existen trazadores basados en supercapacitores de
+$5.5\,\mathrm{F}$ y $48.6\,\mathrm{V}$ para módulos de hasta
+$520\,\mathrm{Wp}$, gestionados mediante Python y ThingSpeak
+\cite{Design_and_Development_of_Low_Cost_Portable_On_Field_I_V_Curve}.
+
+Entre las alternativas de bajo costo se encuentran los
+microcontroladores ATmega328P empleados en Arduino UNO/Nano. La revisión
+de sistemas de monitoreo recoge costos de procesador entre 2.14 y
+4.75 USD y costos de sistemas que abarcan valores inferiores a 20 USD
+hasta 265 USD
+\cite{A_systematic_review_of_low_cost_photovoltaic_monitoring_Systems}.
+
+Para instrumentación integrada en PCB se reporta el uso del
+dsPIC33EP, de 70 MHz y con dos ADC de 12 bits, así como plataformas
+Arduino Micro conectadas con potenciómetros digitales SPI
+\cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer,Novel_Indoor_Educational_I_V_Tracer}.
+
+La selección entre estas plataformas depende de los requisitos de
+adquisición, control y procesamiento. La conectividad permite además
+transferir registros y realizar análisis externos
+\cite{A_systematic_review_of_low_cost_photovoltaic_monitoring_Systems}.
+
+\subsection{Diseño en PCB}
+
+El diseño del trazador de curvas I--V requiere una etapa de potencia
+capaz de imponer una variación controlada de la impedancia de entrada
+del sistema fotovoltaico, junto con circuitos de sensado y adquisición
+que permitan registrar simultáneamente las variables eléctricas de
+interés.
+
+Una alternativa emplea un convertidor buck--boost inversor basado en un
+MOSFET de bajo $R_{DS(on)}$, cuya inductancia y capacitores se dimensionan
+para limitar el rizado. Esta topología permite utilizar el convertidor
+como etapa de conversión durante el funcionamiento normal y como carga
+variable durante el trazado de la característica I--V.
+
+El sistema incorpora sensores de corriente y tensión, una carga
+resistiva externa para mejorar la uniformidad de los puntos y un panel
+de referencia para medir irradiancia y temperatura
+\cite{Chouay}.
+
+Otra implementación utiliza una carga electrónica con un MOSFET de
+potencia, controlada mediante lazos analógicos de tensión y corriente.
+Integra un microcontrolador PIC18F46K80, un DAC, multiplexores analógicos
+y amplificadores de ganancia programable para modificar el rango de
+medición. También dispone de canales para irradiancia y temperatura y
+conectividad inalámbrica
+\cite{Vega}.
+
+Una implementación basada en el MOSFET IRFP260N controla $V_{GS}$
+mediante un amplificador operacional de ganancia $G=2$. La tensión se
+mide con un divisor resistivo y la corriente mediante un resistor
+shunt de $0.07\,\Omega$, conectado a una tarjeta NI-DAQ
+\cite{Sahbel}.
+
+En el diseño físico de la PCB debe considerarse la disipación de los
+elementos de potencia y de las pistas conductoras. Los estudios de PCBs
+multicapa analizan planos de cobre asociados a $V_{in}$, $V_{out}$ y
+GND, junto con vías térmicas para distribuir y evacuar calor.
+
+El modelado analítico-numérico considera la conducción entre capas y
+la transferencia de calor por las superficies laterales de la tarjeta
+\cite{ZhangChen}.
+
+La gestión térmica también se estudia desde el semiconductor de
+potencia. Se proponen estructuras de enfriamiento superior e inferior,
+sustratos de alta conductividad térmica y otras técnicas para reducir
+la resistencia térmica entre la juntura y la carcasa. Estos trabajos
+aportan criterios para analizar los dispositivos que concentran la
+disipación de la carga electrónica
+\cite{ZhangDong}.
+
+Finalmente, una arquitectura de monitoreo de doble canal utiliza un
+ESP32-S3 y un shunt de $10\,\mathrm{m}\Omega$ con un INA226 para el
+canal de mayor corriente. Un segundo canal emplea un shunt de
+$0.1\,\Omega$ junto con un convertidor buck para corrientes menores.
+
+El sistema incorpora termistores NTC, un ADC ADS1115 de 16 bits y una
+referencia de tensión de precisión. Su implementación muestra la
+necesidad de integrar las etapas de potencia y sensado según los
+rangos y la resolución requeridos
+\cite{VillaGarzon}.
+
+\subsection{Algoritmos de muestreo y adquisición de datos}
+
+La adquisición de la curva I--V debe coordinar la variación del punto
+de operación del módulo con la captura de las variables eléctricas.
+
+Una estrategia emplea un modo potencia (PM), utilizado durante el
+funcionamiento normal, y un modo trazado (TM), activado cuando el
+algoritmo de diagnóstico identifica una pérdida de potencia superior
+al umbral establecido.
+
+En el modo trazado se modifica el ciclo de trabajo del PWM mediante
+una rampa y se sincroniza la lectura del ADC a una frecuencia de
+$1\,\mathrm{kHz}$
+\cite{Chouay}.
+
+Otra estrategia corresponde al algoritmo de doble barrido o
+\textit{double sweep}. Este divide la adquisición en dos regiones para
+mejorar la distribución de los puntos de medición.
+
+En la implementación revisada, cada punto se obtiene a partir de diez
+muestras consecutivas, con un tiempo de conversión de
+$200\,\mu\mathrm{s}$ por muestra
+\cite{Vega}.
+
+Otra metodología utiliza una señal diente de sierra generada mediante
+LabVIEW y una tarjeta NI-DAQ para controlar progresivamente la tensión
+$V_{GS}$ del MOSFET de carga.
+
+La tarjeta genera la excitación y captura las variables eléctricas
+asociadas al punto de operación del módulo
+\cite{Sahbel}.
+
+Como referencia complementaria, un sistema de monitoreo de energía
+implementa muestreo sincrónico continuo a $500\,\mathrm{Hz}$ para
+corriente, tensión y temperatura. También incluye adquisiciones en
+ráfaga, activadas mediante entradas GPIO o UART.
+
+Los datos se procesan mediante integración numérica y calibración
+basada en mínimos cuadrados. Aunque el sistema no está destinado
+específicamente al trazado I--V, sus mecanismos de sincronización y
+disparo constituyen referencias para el diseño del DAQ
+\cite{VillaGarzon}.
+
+\subsection{Medición de irradiancia mediante dispositivos fotovoltaicos}
+
+Los dispositivos fotovoltaicos también se han utilizado para estimar
+irradiancia a partir de su respuesta eléctrica. Carrasco y colaboradores
+desarrollaron un método basado en la inversión de las ecuaciones del
+modelo de un diodo y cinco parámetros. La estimación utiliza el punto
+de operación, la temperatura y los parámetros identificados del
+dispositivo
+\cite{irr_carrasco2017}.
+
+Su implementación empleó un Arduino UNO, un sensor DS18B20 colocado
+en la cara posterior del dispositivo fotovoltaico y una resistencia
+de carga conocida. La corriente se obtuvo a partir de la tensión
+y del valor de esa resistencia mediante la ley de Ohm. Las estimaciones
+se compararon con las mediciones de un piranómetro de silicio
+SP Lite2 de Kipp \& Zonen
+\cite{irr_carrasco2017}.
+
+Este trabajo constituye un antecedente para desarrollar un subsistema
+de irradiancia de bajo costo. Su procedimiento requiere identificar
+los parámetros del dispositivo y considerar su temperatura; por ello,
+sus resultados corresponden al modelo y al montaje evaluados
+\cite{irr_carrasco2017}.
+
+La respuesta espectral de una celda depende de la longitud de onda.
+En consecuencia, los cambios en el espectro de iluminación pueden
+modificar su relación entre corriente e irradiancia
+\cite{irr_sandia_spectral}. La aplicación de una celda auxiliar como
+sensor requiere caracterizar su respuesta y comprobar experimentalmente
+la relación de conversión bajo las condiciones previstas de uso.
+
+\subsection{Procesamiento de curvas I--V y diagnóstico mediante
+inteligencia artificial}
+
+Las curvas I--V cambian tanto por las anomalías del módulo como por la
+irradiancia y la temperatura. Los trabajos revisados emplean
+procedimientos de corrección, remuestreo y extracción de
+características antes de realizar el diagnóstico.
+
+Se pueden utilizar directamente los valores de la curva, parámetros
+como $I_{sc}$, $V_{oc}$ y $P_{mpp}$, o representaciones bidimensionales.
+Las transformaciones \textit{Recurrence Plot} (RP) y
+\textit{Gramian Angular Difference Field} (GADF) reorganizan las
+relaciones entre los puntos de una curva; no constituyen mediciones
+adicionales.
+
+Li y colaboradores estudiaron ocho estados de un arreglo fotovoltaico
+mediante estas alternativas
+\cite{Fault_diagnosis_of_photovoltaic_panels_using_full_I_V_characteristics_and_machine_learning}.
+
+Generaron en MATLAB/Simulink $12\,000$ curvas de entrenamiento y
+2400 de prueba, variando condiciones ambientales y severidad de las
+fallas. Añadieron ruido y errores de medición y posteriormente
+evaluaron los clasificadores con 120 curvas medidas en un arreglo de
+seis módulos.
+
+La combinación de GADF y una red neuronal clasificó correctamente
+esas 120 curvas. La evaluación experimental utilizó la misma
+configuración y los tipos de falla previstos en el modelo.
+
+Mellit y Kalogirou trabajaron con 575 muestras experimentales y
+compararon métodos de aprendizaje automático y combinaciones de
+clasificadores
+\cite{Assessment_of_machine_learning_and_ensemble_methods_for_fault_diagnosis}.
+
+La detección normal/defectuoso alcanzó entre $96.5\%$ y
+$99.13\%$, mientras que la clasificación de fallas combinadas llegó
+como máximo a $81.73\%$. Esta diferencia muestra la necesidad de
+evaluar por separado la detección de una anomalía y la identificación
+de su tipo.
+
+Ding y colaboradores compararon los procedimientos P1, P2 y P4 de
+la norma IEC 60891 para corregir curvas obtenidas a diferentes
+temperaturas e irradiancias
+\cite{Feature_extraction_and_fault_diagnosis_of_photovoltaic_array_based_on_current_voltage_conversion}.
+
+En su estudio, P2 ofreció un equilibrio favorable entre precisión y
+conservación de la curva. Después transformaron las secuencias de
+potencia en imágenes, incluyendo RP y GADF, y compararon diez
+clasificadores.
+
+En las curvas medidas de un arreglo de 22 módulos, los mejores modelos
+alcanzaron una exactitud de $99.4\%$. El trabajo aporta una referencia
+para seleccionar el procesamiento previo de las curvas.
+
+Shin y colaboradores normalizaron aproximadamente 2000 curvas
+recopiladas durante diez años y ampliaron el conjunto hasta obtener
+4900 imágenes: 3920 para entrenamiento y 980 para validación
+\cite{CNN_based_photovoltaic_fault_diagnosis_using_normalized_I_V}.
+
+Su red convolucional alcanzó $99.39\%$ de exactitud en validación.
+El análisis de explicabilidad señaló la importancia de la región
+próxima al punto de máxima potencia.
+
+Ren y colaboradores entrenaron una red basada en similitud con
+3900 curvas experimentales. En una prueba de campo clasificaron
+correctamente 157 de 158 curvas
+\cite{Fault_diagnosis_of_photovoltaic_systems_based_on_global_I_V_features_and_similarity_learning}.
+
+Los resultados de ambos trabajos dependen de las configuraciones y
+clases de falla incluidas en sus conjuntos de datos.
+
+En aplicaciones más específicas, Yettou y colaboradores combinaron
+autoencoders y aprendizaje por refuerzo para detectar cortocircuitos
+y sombreado a partir de curvas I--V y P--V generadas mediante un
+modelo fotovoltaico
+\cite{Efficient_Deep_Reinforcement_Learning_for_Photovoltaic_Systems_Under_Faults}.
+
+Bashir y colaboradores transformaron curvas I--V en imágenes para
+identificar acumulación de polvo y orientar la limpieza de paneles
+mediante una combinación de red convolucional y \textit{random forest}
+\cite{Innovative_dust_detection_and_efficient_cleaning_of_PV_Panels}.
+
+Estas aplicaciones amplían las posibilidades del análisis de curvas,
+aunque sus objetivos difieren del alcance inicial del presente
+proyecto.

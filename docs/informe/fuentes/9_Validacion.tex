@@ -1,0 +1,95 @@
+\section{Validación del sistema}
+\subsection{Alcance y procedencia de los resultados}
+La verificación comprendió el modelo del Singfo, el transporte de los datos y el clasificador del navegador. En el banco se observó una lectura sin pulsos durante la prueba del antiguo convertidor tensión--frecuencia. La avería motivó el reemplazo del canal por un INA226. No se dispone de una curva física completa con la nueva cadena de adquisición. Las curvas y matrices de esta sección corresponden a simulaciones.
+
+\subsection{Reproducción del modelo en Simulink}
+Se ejecutaron de nuevo los once casos de control del archivo \texttt{Singfo\_SFM85W.slx}. Los resultados coincidieron con el archivo piloto guardado, incluida la respuesta al intercambiar las subcadenas sombreadas. El programa verificó el sentido del barrido, la coherencia de $P=VI$, el cruce por corriente nula y la presencia de dos máximos locales en las dos pruebas de sombra.
+
+\begin{table}[H]\centering\small
+\caption{Comparación de la etiqueta y el caso nominal a 1000~W/m$^2$ y 25~$^{\circ}$C.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Magnitud & Referencia & Simulink & Tolerancia de control\\\midrule
+$I_{sc}$ (A) & 5,330 & 5,33000 & 0,002\\
+$V_{oc}$ (V) & 21,500 & 21,50002 & 0,005\\
+$V_{mp}$ (V) & 17,600 & 17,60065 & 0,040\\
+$I_{mp}$ (A) & 4,830 & 4,82983 & 0,015\\
+$P_{mp}$ (W) & 85,008 & 85,00809 & 0,020\\\bottomrule
+\end{tabular}
+\end{table}
+La referencia de potencia se calculó con $V_{mp}I_{mp}$. Las tolerancias son criterios internos de reproducción numérica. El ajuste empleó estos puntos, por lo que la concordancia no determina la incertidumbre del instrumento.
+
+\begin{table}[H]\centering\small
+\caption{Efecto de una perturbación a 25~$^{\circ}$C en el barrido original de Simulink.}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Caso piloto & $I_{sc}$ (A) & $V_{oc}$ (V) & $V_{mp}$ (V) & $P_{mp}$ (W)\\\midrule
+Referencia uniforme & 5,330 & 21,500 & 17,601 & 85,008\\
+Sombra en el primer grupo & 5,315 & 20,965 & 8,301 & 39,952\\
+Sombra en el segundo grupo & 5,315 & 20,965 & 8,301 & 39,952\\
+$R_s$ multiplicada por 2,5 & 5,304 & 21,500 & 16,106 & 76,765\\
+$R_{sh}$ reducida al 25~\% & 5,278 & 21,323 & 17,434 & 72,341\\\bottomrule
+\end{tabularx}
+\end{table}
+
+La subcadena sombreada recibió 350~W/m$^2$ y la otra 1000~W/m$^2$. La corriente de cortocircuito cambió menos del 0,3~\%, mientras que la potencia máxima disminuyó un 53,0~\%. Una medición aislada de $I_{sc}$ habría mostrado una diferencia pequeña pese a la pérdida de potencia. Al duplicar con exceso la resistencia serie, $V_{oc}$ prácticamente se mantuvo y el máximo se desplazó a menor tensión.
+
+Los seis casos restantes comprobaron los cambios a 24 y 26~$^{\circ}$C y las cuatro combinaciones extremas de temperatura e irradiancia. A 1000~W/m$^2$, al pasar de 15 a 55~$^{\circ}$C, $V_{oc}$ disminuyó de 22,230 a 19,295~V y la potencia máxima de 88,956 a 72,611~W. El modelo reprodujo las pendientes térmicas adoptadas como hipótesis.
+
+\subsection{Prueba del diagnóstico con 50 puntos}
+Se verificaron las huellas SHA-256 de los archivos de escenarios y curvas. En validación, con 240 curvas de 50 posiciones y las mismas tres entradas contextuales, la SVM acertó 240 casos, el bosque aleatorio acertó 204 y el clasificador de vecinos más cercanos acertó 204. La implementación JavaScript reprodujo las 240 predicciones de validación de Python.
+
+Para la prueba se mantuvieron fijos los parámetros de la aplicación y se utilizaron las 240 curvas de la partición de prueba. Cada curva se remuestreó a 50 posiciones uniformes, se codificó con la función de empaquetado del firmware y se procesó con el decodificador y clasificador del visor. Esta prueba incluye la cuantificación a 32 bits pero no el muestreo irregular de la placa ni la transmisión por radio.
+
+\begin{table}[H]\centering\small
+\caption{Matriz de confusión de prueba. Filas por condición simulada y columnas por predicción del visor.}
+\label{tab:cm85}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Condición & Saludable & Sombra & $R_s$ alta & $R_{sh}$ baja & Sensibilidad\\\midrule
+Saludable & \textbf{60} & 0 & 0 & 0 & 100,00\%\\
+Sombra parcial & 0 & \textbf{60} & 0 & 0 & 100,00\%\\
+$R_s$ alta & 1 & 0 & \textbf{59} & 0 & 98,33\%\\
+$R_{sh}$ baja & 2 & 0 & 0 & \textbf{58} & 96,67\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+La exactitud fue $237/240=98{,}75\%$ y el F1 macro fue 0,9876. De las 63 predicciones saludables, 60 fueron correctas. La precisión de esa clase fue 95,24~\%. Las otras tres clases alcanzaron una precisión del 100~\% en esta partición. Los tres errores ocultaron alteraciones resistivas. La ausencia de errores en sombreado se limita a las severidades y a la topología representadas.
+
+\subsection{Ejemplo de sombreado parcial}
+Las curvas 13 y 14 del grupo de prueba 4 comparten una temperatura de 34,67~$^{\circ}$C y una irradiancia de referencia de 585,08~W/m$^2$. En la curva 14, la primera subcadena recibió 290,46~W/m$^2$. El escalón de corriente separó dos zonas de generación y alteró la posición de los máximos de potencia.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{singfo_comparacion.png}
+\caption{Curvas simuladas del grupo 4 en la malla de 50 posiciones. Los marcadores indican la mayor potencia muestreada de cada curva.}
+\label{fig:comparacion85}
+\end{figure}
+
+El visor identificó la curva 13 como saludable y la 14 como sombreado parcial. La mayor potencia en la malla pasó de 45,93 a 22,86~W, una disminución del 50,2~\%. En el mismo grupo, el visor identificó el aumento de $R_s$ en la curva 15 y la disminución de $R_{sh}$ en la 16, con máximos muestreados de 43,93 y 39,82~W. El resultado describe una reducción de irradiancia en una subcadena y no establece el área mínima de sombra detectable.
+
+\subsection{Sensibilidad al ruido y pruebas del programa}
+Se añadió a cada corriente una perturbación gaussiana de media cero y desviación estándar proporcional a la $I_{sc}$ de cada curva. Se usó una realización común con semilla 85, escalada para los dos niveles, manteniendo sin cambio la tensión y las variables ambientales.
+\begin{table}[H]\centering
+\caption{Sensibilidad exploratoria con las mismas 240 curvas de prueba.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Desviación & Aciertos & Exactitud & F1 macro\\\midrule
+Sin ruido añadido & 237/240 & 98,75\% & 0,9876\\
+0,5\% de $I_{sc}$ & 236/240 & 98,33\% & 0,9834\\
+1,0\% de $I_{sc}$ & 235/240 & 97,92\% & 0,9793\\\bottomrule
+\end{tabular}
+\end{table}
+No hubo abstenciones en estas entradas uniformes. El ensayo reutiliza las curvas originales, sin constituir observaciones independientes. La distribución de ruido no proviene de una calibración del ACS712.
+
+Las 19 pruebas de escritorio comprobaron, entre otros aspectos, la longitud de la trama, el bloqueo por batería, la lectura de registros simulados, el apagado ante errores y la detección de barridos con cobertura insuficiente. En Chrome se comprobó el flujo del visor con un servicio GATT simulado y la exportación de 50 registros al CSV.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\linewidth]{singfo_visor.png}
+\caption{Visor en modo de simulación. El ejemplo de validación 10 es distinto del par de prueba 13 y 14.}
+\label{fig:visor85}
+\end{figure}
+
+\subsection{Alcance eléctrico del barrido}
+Con la aproximación de mando de 3~V y las resistencias seleccionadas se obtiene
+\begin{equation}
+I_{\mathrm{ramas}}\simeq\frac{3}{1{,}2}+\frac{3}{12}=2{,}75~\mathrm{A}.
+\end{equation}
+Si se considera la caída adicional del filtro, la estimación se reduce a 2,64~A. En el escenario de 3~V, el margen faltante respecto de $I_{mp}$ es de 2,08~A. El pulso de cortocircuito permite registrar un extremo, pero no añade los puntos intermedios que faltan. Distribuir 48 mandos dentro de la zona alcanzable no resuelve por sí solo esa falta de cobertura.

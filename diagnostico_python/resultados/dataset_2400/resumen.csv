@@ -1,0 +1,7 @@
+modelo,representacion,parametros,F1_macro_validacion,exactitud_validacion,exactitud_prueba,F1_macro_prueba,aciertos_prueba,total_prueba,falsas_alarmas_saludable
+SVM,descriptores,"{""C"": 100, ""gamma"": ""scale""}",1.0,1.0,0.9854166666666667,0.9854042501433511,473,480,0
+RandomForest,descriptores,"{""max_depth"": null, ""max_features"": 1.0, ""min_samples_leaf"": 1}",0.9230198694818825,0.9229166666666667,0.9104166666666667,0.9099268051563738,437,480,3
+kNN,descriptores,"{""n_neighbors"": 3, ""p"": 2, ""weights"": ""distance""}",0.8664054824745517,0.8666666666666667,0.8229166666666666,0.823066780614548,395,480,14
+SVM,curva,"{""C"": 1000, ""gamma"": ""scale""}",1.0,1.0,0.9979166666666667,0.9979166304970573,479,480,0
+RandomForest,curva,"{""max_depth"": null, ""max_features"": 1.0, ""min_samples_leaf"": 1}",0.8601846199583931,0.8604166666666667,0.8604166666666667,0.859013926828911,413,480,22
+kNN,curva,"{""n_neighbors"": 1, ""p"": 2, ""weights"": ""uniform""}",0.8280975287079535,0.8270833333333333,0.8208333333333333,0.8221199501462573,394,480,38

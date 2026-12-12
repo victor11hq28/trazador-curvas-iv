@@ -1,0 +1,8 @@
+{
+  "estado": "verificado",
+  "curvas": 2400,
+  "comparaciones": 33600,
+  "integracion_scipy_peor_caso_por_clase_50": true,
+  "resumenes_recalculados": true,
+  "datos_modelos_y_firmware_intactos": true
+}

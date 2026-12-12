@@ -2,6 +2,22 @@
 
 Proyecto académico para desarrollar un trazador de curvas I–V de módulos fotovoltaicos y analizar sus mediciones mediante algoritmos y aprendizaje automático (ML) para detectar anomalías.
 
+## Contenido
+
+| Carpeta | Contenido |
+| --- | --- |
+| [Singfo SFM85W](simulacion_singfo_sfm85w) y [Tensite EM200-PH](simulacion_tensite) | Modelos de Simulink y lotes simulados de 1.200 y 2.400 curvas, respectivamente. Tensite conserva también su primer lote de 1.200. |
+| [Diagnóstico en Python](diagnostico_python) | Entrenamiento, modelos, evaluación y robustez. |
+| [ESP32](esp32) y [visor Bluetooth](app_trazador) | MicroPython, sensores y visor Singfo con diagnóstico de 50 puntos. |
+| [Firmware Arduino](firmware) | Demostraciones con barridos simulados. El [visor Tensite](app_web) se abre con `python servir_app.py`. |
+| [Pruebas](pruebas) | Pruebas en PC, resultados simulados y utilidades de banco para PWM y V/F. |
+| [Electrónica](electronica) e [informes](docs/informe) | Esquemáticos, componentes y documentación. |
+
+Usa Git LFS y ejecuta `git lfs pull` para descargar las curvas de MATLAB.
+Para probar el visor sin placa, abre [index.html](app_trazador/index.html) localmente y pulsa **Ver ejemplo simulado**.
+
+El firmware MicroPython arranca con la carga bloqueada. La calibración y la validación con el panel físico siguen pendientes.
+
 ## Problema
 
 ¿Cómo medir y analizar curvas I–V para evaluar el desempeño de módulos fotovoltaicos y diagnosticar anomalías, considerando la irradiancia y la temperatura?

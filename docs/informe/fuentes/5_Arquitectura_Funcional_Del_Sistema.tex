@@ -1,0 +1,20 @@
+\section{Requisitos y arquitectura funcional del sistema}
+\subsection{Magnitudes y condiciones de operación}
+El trazador debe registrar 50 pares $(V,I)$ de un módulo independiente y conservar los extremos medidos. La etiqueta del Singfo SFM85W indica $V_{oc}=21{,}5$~V, $I_{sc}=5{,}33$~A, $V_{mp}=17{,}6$~V e $I_{mp}=4{,}83$~A. Su producto $V_{mp}I_{mp}=85{,}008$~W es consistente con los 85~W nominales. Estos datos sirven para dimensionar la carga y comprobar el modelo. La adquisición no los sustituye por valores fijos.
+
+\subsection{Funciones del instrumento}
+\begin{table}[H]
+\centering\small
+\caption{Distribución de funciones entre el instrumento y la aplicación.}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+\toprule
+Bloque & Función y salida verificable\\ \midrule
+Carga electrónica & Dos ramas lineales regulan la corriente. Una vía MOSFET independiente permite aproximar el cortocircuito.\\
+Adquisición & El INA226 mide la tensión de bus y el ACS712 mide la corriente común. Una celda auxiliar proporciona información de irradiancia y el DS18B20 registra temperatura.\\
+Control & El ESP32 recibe la orden por Bluetooth de baja energía (BLE), habilita el relé y coordina el pulso y las señales PWM.\\
+Aplicación & El navegador representa los pares, calcula $P_k=V_k I_k$, evalúa la cobertura y genera un CSV. El clasificador interviene cuando dispone de la curva y de ambas variables ambientales.\\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Criterio de integridad}
+La mayor potencia observada en una muestra aproxima la potencia máxima solo si hay puntos cerca de la rodilla. El visor identifica los huecos del barrido y conserva la curva aunque deba abstenerse de clasificar. Un registro sin temperatura o irradiancia válida mantiene la magnitud ausente en lugar de asignarle cero. La identificación de una anomalía se limita a las cuatro condiciones representadas en el conjunto simulado.

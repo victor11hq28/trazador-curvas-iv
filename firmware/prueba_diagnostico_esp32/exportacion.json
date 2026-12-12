@@ -1,0 +1,61 @@
+{
+  "modelo": "SVM RBF, curva completa, sin PCA",
+  "modelo_original_sha256": "d0ae5b3a251958581c8e740388a2f4de8a01bc2c742deee4d6bb10b1e150ce58",
+  "datos_sha256": {
+    "escenarios.csv": "a6027ed0e7b9c7001fe1f3b65e3bb83277562e971d5cc760beb6590e2243ef1d",
+    "curvas_256_puntos.csv": "f13a9119b67856fe96212a3be86fd347b9822904c116eb28b9a0920f3c632be2"
+  },
+  "entradas": 259,
+  "vectores_soporte": 253,
+  "clases": [
+    "aumento_Rs",
+    "disminucion_Rsh",
+    "saludable",
+    "sombreado_parcial"
+  ],
+  "precision": "float32; debe verificarse contra Python antes de usar",
+  "ejemplos": [
+    {
+      "id": 1,
+      "muestras": 1115,
+      "irradiancia": 578.252940313942,
+      "temperatura": 50.450917974428,
+      "clase_real": "saludable",
+      "clase_python": "saludable",
+      "indice_python": 2
+    },
+    {
+      "id": 2,
+      "muestras": 1150,
+      "irradiancia": 578.252940313942,
+      "temperatura": 50.450917974428,
+      "clase_real": "sombreado_parcial",
+      "clase_python": "sombreado_parcial",
+      "indice_python": 3
+    },
+    {
+      "id": 3,
+      "muestras": 1059,
+      "irradiancia": 578.252940313942,
+      "temperatura": 50.450917974428,
+      "clase_real": "aumento_Rs",
+      "clase_python": "aumento_Rs",
+      "indice_python": 0
+    },
+    {
+      "id": 4,
+      "muestras": 1065,
+      "irradiancia": 578.252940313942,
+      "temperatura": 50.450917974428,
+      "clase_real": "disminucion_Rsh",
+      "clase_python": "disminucion_Rsh",
+      "indice_python": 1
+    }
+  ],
+  "parametros_numericos_bytes": 267252,
+  "cabeceras_sha256": {
+    "modelo_svm.h": "ed58f1098bbda2edaf4ed659533f601016b899477f1ce2743d7a4ddc29dc9aca",
+    "curvas_demo.h": "06e1ec2622e3e3b355bd9b62690c039e4aaa841a12b533645ff13e0f6245f6e8"
+  },
+  "origen": "Simulacion ideal Tensite; no prueba experimental."
+}

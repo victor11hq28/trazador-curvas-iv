@@ -1,0 +1,119 @@
+\section{Integración del sistema}
+\subsection{Alimentación y habilitación de la placa}
+Dos celdas de litio de 3,7~V y 1500~mAh en serie alimentan el equipo a través del módulo de protección HX-2S-D20. El LM2596 suministra 5~V al sistema. El ESP32 permanece alimentado durante la espera de una orden BLE. El relé habilita la alimentación auxiliar de la placa de carga. La batería se supervisa antes del reductor porque su salida regulada no representa el estado de carga del conjunto.
+
+\begin{figure}[H]\centering
+\begin{subfigure}[c]{0.46\linewidth}\centering
+\includegraphics[width=0.84\linewidth]{images/Bateria.png}
+\caption{Batería 2S y protección.}
+\end{subfigure}\hfill
+\begin{subfigure}[c]{0.46\linewidth}\centering
+\includegraphics[width=0.68\linewidth]{images/relee.png}
+\caption{Mando del relé de alimentación.}
+\end{subfigure}
+\caption{Circuitos del proyecto para alimentación y habilitación.}
+\label{fig:alimentacion85}
+\end{figure}
+
+La Figura~\ref{fig:alimentacion85} muestra una resistencia de 1,5~k$\Omega$ en serie con la bobina. De estar montada en esa posición, incluso despreciando las otras caídas, el límite sería $5/1500=3{,}33$~mA. Debe contrastarse con la corriente de accionamiento del relé instalado. El esquema por sí solo no demuestra que el contacto cierre.
+
+\subsection{Doble rama y mando del MOSFET}
+Las ramas utilizan transistores BDW93C y BD680 con resistencias de 1,2 y 12~$\Omega$, ambas de 25~W. La relación 10 a 1 hace que un mismo incremento de mando ideal produzca un cambio de corriente diez veces menor en la segunda rama. El MOSFET IRF3205 aporta una vía separada para el extremo de cortocircuito.
+
+El H11L1M y el inversor 74HC04 acondicionan la señal PWM. El filtro de cada canal usa 1~k$\Omega$ y 1~$\mu$F. Su frecuencia de corte, sin considerar la carga de la etapa siguiente, es de unos 159~Hz. El MCP6002 actúa como seguidor. La frecuencia propuesta de 5~kHz y la espera de 8~ms por punto requieren contrastar el rizado y el tiempo de establecimiento con el montaje.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{images/control_darlington.png}
+\caption{Canales PWM, filtrado y seguidores para las dos ramas.}
+\label{fig:control85}
+\end{figure}
+
+Si $D$ es la fracción de tiempo en nivel alto, la aproximación sin carga del divisor de 10 y 15~k$\Omega$ da
+\begin{equation}
+V_{\mathrm{ext}}\simeq 5D\,\frac{15}{10+15}=3D\ \mathrm{V}.
+\end{equation}
+Al incluir el kiloohmio en serie del filtro, el mismo cálculo da $5D(15/26)=2{,}885D$~V. Ambos resultados son estimaciones previas a la medición. También debe comprobarse la corriente de entrada del optoacoplador. El diseño inicial contemplaba 820~$\Omega$ y el plano de la placa indica 4,7~k$\Omega$ en R7 y R9. Para 3,3~V y una caída supuesta de 1,2~V esto implica 2,56 y 0,45~mA, respectivamente. El segundo valor queda por debajo del umbral máximo de 1,6~mA del \href{https://www.onsemi.com/download/data-sheet/pdf/h11l3m-d.pdf}{H11L1M de onsemi}.
+
+Un transistor de mando gobierna la entrada del TLP250. El B0512S genera el riel de 12~V del controlador y el B0505S suministra los 5~V de la lógica de la placa. El \href{https://toshiba.semicon-storage.com/info/docget.jsp?did=16821}{TLP250} requiere entre 10 y 35~V de alimentación en la salida.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.73\linewidth]{images/control_mosfet_sc.png}
+\caption{Etapa TLP250 e IRF3205 para la lectura de cortocircuito.}
+\label{fig:mos85}
+\end{figure}
+
+\subsection{Instrumentación y asignación del ESP32}
+Tras la avería de la etapa tensión--frecuencia se adoptó el \href{https://www.ti.com/lit/ds/symlink/ina226.pdf}{INA226}. El firmware dispara una conversión de tensión de bus por punto, comprueba la bandera de fin de conversión y aplica 1,25~mV por cuenta. La tensión se mide entre VBUS y la referencia del panel. Los terminales del shunt no se conectan entre los polos del módulo. El límite de 36~V del integrado exige comprobar la tensión máxima real. Una masa compartida entre el sensor, el ESP32 y el negativo fotovoltaico elimina el aislamiento global aunque los mandos usen optoacopladores.
+
+El ACS712 de 30~A mide la corriente común de las tres vías. A partir del promedio de 12 conversiones se obtiene $I=s(KV_{\mathrm{ADC}}-V_0)/S$, donde $K$ reconstruye la tensión previa al divisor, $V_0$ es el cero sin corriente, $s$ fija la orientación y $S$ es la sensibilidad. El valor nominal de $S$ es 0,066~V/A. El cero y el divisor requieren caracterización.
+
+\begin{table}[H]\centering\small
+\caption{Asignación propuesta para el ESP32 clásico. Los números corresponden a GPIO.}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+GPIO & Función\\\midrule
+25 y 26 & PWM de las ramas de 1,2 y 12~$\Omega$ a través de X1 y X4.\\
+27 y 33 & Mando del transistor de la entrada P8 y del transistor del relé, respectivamente.\\
+36 & Entrada analógica acondicionada del ACS712.\\
+21 y 22 & SDA y SCL del bus I$^2$C con niveles de 3,3~V.\\
+4 & Bus 1-Wire para DS18B20. Identificación por ROM si hay dos sensores.\\
+35 y 34 & Alternativas analógicas para celda y batería, con acondicionamiento independiente.\\
+18 y 19 & LED verde y rojo con sus resistencias limitadoras.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+El INA226 del panel se propone en \texttt{0x41}. Un INA219 puede leer la batería en \texttt{0x40}. Si se destina el único INA219 a la celda, el pack requiere un divisor independiente en GPIO34. El firmware estima el porcentaje por interpolación entre 7,0 y 8,4~V y avisa por debajo de 7,2~V. Es una referencia de tensión disponible, sin conteo de carga.
+
+\subsection{Firmware y aplicación}
+El programa principal inicia el servidor BLE con la orden de carga inhibida. El usuario puede consultar los sensores por separado. Para iniciar un barrido, el programa comprueba la configuración, el estado de batería y el reposo de las salidas. El verde intermitente indica espera de conexión y el verde fijo indica conexión. Ambos LED encendidos indican barrido. El rojo intermitente avisa de batería baja o ausente y el rojo fijo indica un error.
+
+El firmware solicita el apagado al terminar y ante una excepción. Los límites de 12~ms para el pulso y 900~ms para la etapa de carga son comprobaciones de software. El tiempo real depende de las conversiones y de la latencia de ejecución. La espera entre barridos se fijó en 30~s. Estos parámetros no acreditan protección térmica.
+
+Cada registro BLE contiene 14 bytes de cabecera y 50 pares de dos números de 32 bits, en total 414 bytes. La aplicación conserva los valores originales para la gráfica y el archivo CSV. Se abstiene de clasificar ante extremos inválidos, retrocesos de tensión, huecos mayores al 12~\% de $V_{oc}$ o condiciones ambientales ausentes o fuera del intervalo simulado. Son criterios provisionales del programa.
+
+\subsection{Inventario y costos}
+La Tabla~\ref{tab:componentes} conserva los importes por fila del registro de compras. Los guiones indican importes sin registrar. La resistencia de 10~$\Omega$ pertenece al inventario, mientras que el montaje utiliza 1,2 y 12~$\Omega$.
+\begin{table}[H]\centering\singlespacing\footnotesize
+\caption{Registro de componentes y costos parciales en soles.}
+\label{tab:componentes}
+\begin{tabularx}{\linewidth}{@{}lYcr@{}}\toprule
+Bloque & Componente & Cantidad & S/\\ \midrule
+CR & Bornera de potencia HB9500-2P, $80~\mathrm{V}$--$30~\mathrm{A}$ & 2 & 4\\
+CR & Bornera KF301-2P & 5 & 3,5\\
+CR & Bornera KF301-3P & 3 & 3\\
+CR & Bornera HB9500SS-4P & 1 & 2\\
+CR & Resistencia de potencia $25~\mathrm{W}$, $1.2~\Omega$ & 1 & 4\\
+CR & Resistencia de potencia $25~\mathrm{W}$, $10~\Omega$ & 1 & 2\\
+CR & Resistencia de potencia $25~\mathrm{W}$, $12~\Omega$ & 1 & 2\\
+CR & Darlington NPN BDW93C & 2 & 14\\
+CR & Darlington PNP BD680 & 2 & 3\\
+CR & MOSFET N IRF3205, rama de cortocircuito & 1 & 6\\
+CR & Sensor de corriente ACS712 & 1 & 20\\
+CR & INA226 para tensión del módulo & 1 & ---\\
+CR & INA219 para canal auxiliar & 1 & ---\\
+CC & Optoaislador H11L1M & 2 & ---\\
+CC & Controlador de compuerta aislado TLP250 & 1 & ---\\
+CC & Inversor lógico 74HC04 & 1 & 2\\
+CC & Amplificador operacional MCP6002 & 1 & 10\\
+CC & Transistor NPN 2N3904 & 1 & 0,5\\
+Gen & Resistencias de 1/4 W & 20 & 5\\
+CC & LED verde & 1 & 0,5\\
+CD & Microcontrolador ESP32 & 1 & 30\\
+CD & Condensador de $100~\mathrm{nF}$ & 4 & 1,8\\
+CD & Condensador de $1~\mu\mathrm{F}$ & 5 & 5\\
+CD & Condensador de $4.7~\mu\mathrm{F}$ & 1 & 1\\
+CA & Batería de litio para configuración 2S, aprox. $1500~\mathrm{mAh}$ & 2 celdas & 37\\
+CA & Módulo BMS HX-2S-D20 & 1 & 8\\
+CA & Módulo cargador 2S USB-C, $8.4~\mathrm{V}$ & 1 & 7\\
+CA & Reductor LM2596 & 1 & ---\\
+CA & Convertidor DC--DC aislado B0505S-1W & 2 & 5\\
+CA & Convertidor DC--DC aislado B0512S-1W & 1 & 8\\
+CA & MOSFET P AO3401A del diseño inicial & 1 & ---\\
+CA & Interruptor general & 1 & 1\\
+CA & Sensor de Temperatura DS18B20 & 1 & 10\\
+CA & Celda auxiliar & 1 & 10\\
+Conexiones & Conectores MC4 y cable solar & 1 & 20\\
+\bottomrule\end{tabularx}
+\end{table}
+El subtotal con precio conocido es S/ 225,30. Al añadir la estimación de S/ 80,00 para carcasa y fabricación de la PCB se obtiene S/ 305,30 antes de los importes faltantes. El relé y el LED rojo tampoco tienen una partida individual en el registro original. Esta suma parcial no representa el costo final de reposición.

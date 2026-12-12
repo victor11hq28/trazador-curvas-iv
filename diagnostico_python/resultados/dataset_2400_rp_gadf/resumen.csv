@@ -1,0 +1,7 @@
+modelo,representacion,parametros,F1_macro_validacion,exactitud_validacion,exactitud_prueba,F1_macro_prueba,aciertos_prueba,total_prueba,falsas_alarmas_saludable
+SVM,rp,"{""C"": 30, ""gamma"": ""scale""}",1.0,1.0,1.0,1.0,480,480,0
+RandomForest,rp,"{""max_depth"": null, ""max_features"": 1.0, ""min_samples_leaf"": 1}",0.9812323854002095,0.98125,0.975,0.9749566557782351,468,480,0
+kNN,rp,"{""n_neighbors"": 3, ""p"": 2, ""weights"": ""uniform""}",0.9833134892842135,0.9833333333333333,0.9791666666666666,0.9790762011486203,470,480,0
+SVM,gadf,"{""C"": 30, ""gamma"": ""scale""}",1.0,1.0,1.0,1.0,480,480,0
+RandomForest,gadf,"{""max_depth"": 8, ""max_features"": 1.0, ""min_samples_leaf"": 1}",0.9729541181765948,0.9729166666666667,0.96875,0.9688644688644689,465,480,0
+kNN,gadf,"{""n_neighbors"": 3, ""p"": 2, ""weights"": ""uniform""}",0.9728348827295074,0.9729166666666667,0.9541666666666667,0.9539386496889163,458,480,0

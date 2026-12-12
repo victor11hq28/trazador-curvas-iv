@@ -1,0 +1,105 @@
+{
+  "estado": "completado",
+  "datos": "simulacion_singfo_sfm85w\\datos_1200",
+  "curvas": 240,
+  "grupos": 60,
+  "puntos": 40,
+  "modelos": {
+    "SVM": {
+      "archivo": "diagnostico_python\\resultados\\singfo_comparacion_40_50\\modelos_seleccionados_validacion.joblib",
+      "sha256": "3535344b698d61d6ff31366c2396b74f65ee3e14daf50bc63d4a94dc412a2123"
+    },
+    "MLP": {
+      "archivo": "diagnostico_python\\resultados\\singfo_mlp_40\\modelo_mlp.joblib",
+      "sha256": "03cb23c8fc62ed7ec84020a0cf47cfab3f97a324e1cd98310ca77cddd3627722"
+    }
+  },
+  "datos_sha256": {
+    "curvas.mat": "5fd4453d150657414dbedd337d2503df8e8f83940171ae412de1a36aaf70e9e6",
+    "curvas_256_puntos.csv": "082c96f73ee51cef64a7f4bfbb55e4dd8019a15d00c11418e2734cda7dd77375",
+    "escenarios.csv": "b8efb4ec6bd8ef134770fb77baf0d8c5e6df94d8e5be3b42b3cc0a4455b066a2"
+  },
+  "protocolo_prueba_sha256": "fc9ea0274661674efe9c213c9b783a238923ead6f7b8de6fcca3eea104eac610",
+  "semilla": 20261129,
+  "replicas_por_nivel": 30,
+  "Isc_referencia_A": 5.33,
+  "PCA": false,
+  "niveles": [
+    {
+      "nivel": "nominal",
+      "sigma_I_A": 0.0,
+      "sigma_V_relativa": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0,
+      "replicas": 1
+    },
+    {
+      "nivel": "I_0p1pct",
+      "sigma_I_A": 0.0053300000000000005,
+      "sigma_V_relativa": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0,
+      "replicas": 30
+    },
+    {
+      "nivel": "I_0p5pct",
+      "sigma_I_A": 0.02665,
+      "sigma_V_relativa": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0,
+      "replicas": 30
+    },
+    {
+      "nivel": "I_1pct",
+      "sigma_I_A": 0.0533,
+      "sigma_V_relativa": 0,
+      "sigma_G_relativa": 0,
+      "sigma_T_C": 0,
+      "replicas": 30
+    },
+    {
+      "nivel": "ambiente",
+      "sigma_I_A": 0.0,
+      "sigma_V_relativa": 0,
+      "sigma_G_relativa": 0.03,
+      "sigma_T_C": 1,
+      "replicas": 30
+    },
+    {
+      "nivel": "combinado_bajo",
+      "sigma_I_A": 0.0053300000000000005,
+      "sigma_V_relativa": 0.002,
+      "sigma_G_relativa": 0.01,
+      "sigma_T_C": 0.5,
+      "replicas": 30
+    },
+    {
+      "nivel": "combinado_medio",
+      "sigma_I_A": 0.02665,
+      "sigma_V_relativa": 0.005,
+      "sigma_G_relativa": 0.03,
+      "sigma_T_C": 1,
+      "replicas": 30
+    },
+    {
+      "nivel": "combinado_alto",
+      "sigma_I_A": 0.0533,
+      "sigma_V_relativa": 0.01,
+      "sigma_G_relativa": 0.05,
+      "sigma_T_C": 2,
+      "replicas": 30
+    }
+  ],
+  "metodo": "Error normal independiente por muestra de I. Ganancia de V y de G más error aditivo de T por curva. Misma realización para ambos modelos. Se recorta al primer I=0 y se interpola a 40 puntos.",
+  "alcance": "Perturbaciones simuladas sobre las curvas de prueba ya observadas. Los percentiles describen las réplicas. Los niveles son hipótesis exploratorias de medición.",
+  "segundos": 16.135022600006778,
+  "filas_predicciones": 50640,
+  "huellas_salidas": {
+    "metricas_replicas.csv": "933767449dd716988a8482ffd29f951b54c908baf2e41d9a041b06ec81dd395d",
+    "predicciones_pareadas.csv": "4eca13600870d580bcd47bd98ba1cf9c6a9c8d93e3ce38f64715985ccab8c281",
+    "diferencias_replicas.csv": "ccfcbbade6dc29232ab70cbf96712706fa615d3dd469d571d434d1aac8f85ba4",
+    "resumen.csv": "85f524ac42d6bde051be6e8b15d0931b7df5371d862f67cc7b0bd09499a053ef",
+    "matrices_confusion.json": "647f2d871277a99aa4f05442ee7aa5c54ee20e985904df62d8c419008bf15e94",
+    "exactitud_ruido.png": "18661fb3fe0781710fa64fa10725e31f00b8f72138f072319f11d5f1ba4818e5"
+  }
+}

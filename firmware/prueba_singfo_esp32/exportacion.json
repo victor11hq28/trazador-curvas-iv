@@ -1,0 +1,66 @@
+{
+  "modelo": "Singfo SFM85W, SVM RBF, sin PCA",
+  "puntos": 40,
+  "entradas": 43,
+  "soportes": 274,
+  "formato": "float32",
+  "bytes_parametros": 50796,
+  "clases": [
+    "aumento_Rs",
+    "disminucion_Rsh",
+    "saludable",
+    "sombreado_parcial"
+  ],
+  "modelo_original_sha256": "3535344b698d61d6ff31366c2396b74f65ee3e14daf50bc63d4a94dc412a2123",
+  "datos_sha256": {
+    "curvas.mat": "5fd4453d150657414dbedd337d2503df8e8f83940171ae412de1a36aaf70e9e6",
+    "curvas_256_puntos.csv": "082c96f73ee51cef64a7f4bfbb55e4dd8019a15d00c11418e2734cda7dd77375",
+    "escenarios.csv": "b8efb4ec6bd8ef134770fb77baf0d8c5e6df94d8e5be3b42b3cc0a4455b066a2"
+  },
+  "ejemplos": [
+    {
+      "id": 13,
+      "muestras": 1119,
+      "irradiancia": 585.079734180139,
+      "temperatura": 34.6654615602534,
+      "clase_real": "saludable",
+      "clase_python": "saludable"
+    },
+    {
+      "id": 14,
+      "muestras": 1383,
+      "irradiancia": 585.079734180139,
+      "temperatura": 34.6654615602534,
+      "clase_real": "sombreado_parcial",
+      "clase_python": "sombreado_parcial"
+    },
+    {
+      "id": 15,
+      "muestras": 1095,
+      "irradiancia": 585.079734180139,
+      "temperatura": 34.6654615602534,
+      "clase_real": "aumento_Rs",
+      "clase_python": "aumento_Rs"
+    },
+    {
+      "id": 16,
+      "muestras": 1097,
+      "irradiancia": 585.079734180139,
+      "temperatura": 34.6654615602534,
+      "clase_real": "disminucion_Rsh",
+      "clase_python": "disminucion_Rsh"
+    }
+  ],
+  "prueba_pc": {
+    "entradas_concordantes": 1200,
+    "barridos_concordantes": 240,
+    "error_maximo_entrada": 4.827976226806641e-06
+  },
+  "fuentes_sha256": {
+    "modelo_svm.h": "ef2d201d94e2f0eaed58fabe14a96506732e153e093ce3a31a2e9dedef432dee",
+    "curvas_demo.h": "a7e42f8fb64aad31040e84b85231cb766e6f5e75aa62eb3a039157b101aa8b54",
+    "entradas_prueba.h": "bfe22219449a04fad7d38feeb66b54a3b533cba473c0fb0499298ebee0e73ca6",
+    "procesamiento_svm.h": "a66c99c7768a337baae584dc37610a774bf23600c54297e0c5270fb1e95d2f0a",
+    "prueba_singfo_esp32.ino": "09b35e997eeeb82361334661e2739a2f20992890e45a3912bb68434e44d82796"
+  }
+}

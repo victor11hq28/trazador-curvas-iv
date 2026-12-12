@@ -6,3 +6,8 @@ simulacion_singfo_sfm85w/datos_1200/curvas.mat filter=lfs diff=lfs merge=lfs -te
 *.slx binary
 *.h -text
 app_trazador/*.js -text
+firmware/**/*.ino -text
+firmware/**/*.json -text
+firmware/**/*.txt -text
+diagnostico_python/analizar_puntos.py -text
+diagnostico_python/resultados/estudio_puntos_2400/* -text

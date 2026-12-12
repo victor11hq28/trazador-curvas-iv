@@ -1,0 +1,290 @@
+{
+  "estado": "completado",
+  "datos": "simulacion_tensite\\datos_2400",
+  "sha256": {
+    "escenarios.csv": "a6027ed0e7b9c7001fe1f3b65e3bb83277562e971d5cc760beb6590e2243ef1d",
+    "curvas_256_puntos.csv": "f13a9119b67856fe96212a3be86fd347b9822904c116eb28b9a0920f3c632be2"
+  },
+  "particiones": {
+    "entrenamiento": 1440,
+    "validacion": 480,
+    "prueba": 480
+  },
+  "representaciones": [
+    "curva",
+    "rp",
+    "gadf"
+  ],
+  "modelo": "SVM",
+  "PCA": {
+    "varianza_objetivo": 0.95,
+    "solver": "full",
+    "whiten": false
+  },
+  "criterio": "Umbral de varianza fijado antes de evaluar prueba. C y gamma por F1 macro de validacion, exactitud y orden.",
+  "ajuste": "Escalador, PCA y SVM ajustados solo con entrenamiento.",
+  "prueba_previamente_observada": true,
+  "repeticiones_tiempos": 3,
+  "alcance_tiempos": "Medianas del ajuste completo y de predict sobre el lote de prueba. Incluyen escalado y PCA cuando corresponde; excluyen leer CSV, generar representaciones y guardar resultados. Un hilo. Busqueda reutiliza un unico PCA por representacion.",
+  "equipo": {
+    "sistema": "Windows-10-10.0.26300-SP0",
+    "procesador": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+  },
+  "versiones": {
+    "python": "3.11.9",
+    "sklearn": "1.9.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3"
+  },
+  "fuentes_sha256": {
+    "entrenar.py": "b133e65f114bd38f80b5b8bdea4f9abc7675388877b2f30f362f3064350ca979",
+    "entrenar_pca.py": "0e1aaab649fc1b89ef8d972a26c7815099da0f46dd95c183f27542fef4fae96f"
+  },
+  "bibliotecas_numericas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "site-packages\\numpy.libs\\libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+      "version": "0.3.31.188.0",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "site-packages\\sklearn\\.libs\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "site-packages\\scipy.libs\\libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "selecciones_validacion": {
+    "curva": {
+      "candidato": 33,
+      "parametros": "{\"C\": 1000, \"gamma\": 0.03}",
+      "F1_macro_validacion": 0.9645220070573162,
+      "exactitud_validacion": 0.9645833333333333,
+      "tiempo_svm_s": 0.658066299976781,
+      "representacion": "curva"
+    },
+    "rp": {
+      "candidato": 32,
+      "parametros": "{\"C\": 1000, \"gamma\": 0.01}",
+      "F1_macro_validacion": 0.9854143876647393,
+      "exactitud_validacion": 0.9854166666666667,
+      "tiempo_svm_s": 0.14671559998532757,
+      "representacion": "rp"
+    },
+    "gadf": {
+      "candidato": 31,
+      "parametros": "{\"C\": 1000, \"gamma\": \"scale\"}",
+      "F1_macro_validacion": 0.9434663502643471,
+      "exactitud_validacion": 0.94375,
+      "tiempo_svm_s": 0.03094190001138486,
+      "representacion": "gadf"
+    }
+  },
+  "reduccion": {
+    "curva": {
+      "dimensiones_originales": 259,
+      "componentes": 3,
+      "varianza_conservada": 0.9903972693455085,
+      "tiempo_preprocesamiento_entrenamiento_s": 0.04643650000798516,
+      "tiempo_busqueda_s": 7.767454699991504
+    },
+    "rp": {
+      "dimensiones_originales": 2405,
+      "componentes": 4,
+      "varianza_conservada": 0.9872223495174696,
+      "tiempo_preprocesamiento_entrenamiento_s": 2.9966287999995984,
+      "tiempo_busqueda_s": 6.3486994999984745
+    },
+    "gadf": {
+      "dimensiones_originales": 2504,
+      "componentes": 4,
+      "varianza_conservada": 0.9575681486473371,
+      "tiempo_preprocesamiento_entrenamiento_s": 3.528517600003397,
+      "tiempo_busqueda_s": 7.648430400004145
+    }
+  },
+  "tiempos_ajuste_s": {
+    "curva": {
+      "sin_PCA": [
+        0.7109836000017822,
+        0.672078200004762,
+        0.6706948000064585
+      ],
+      "con_PCA": [
+        0.579291000001831,
+        0.5643150000250898,
+        0.6366149999957997
+      ]
+    },
+    "rp": {
+      "sin_PCA": [
+        0.35099710000213236,
+        0.4641346999851521,
+        0.5039516999968328
+      ],
+      "con_PCA": [
+        3.927323099982459,
+        5.891477500001201,
+        4.1467556999996305
+      ]
+    },
+    "gadf": {
+      "sin_PCA": [
+        0.44269579998217523,
+        0.4500400999968406,
+        0.4527964000008069
+      ],
+      "con_PCA": [
+        3.970238200010499,
+        4.063889900018694,
+        3.9452895999711473
+      ]
+    }
+  },
+  "tiempos_prediccion_s": {
+    "curva": {
+      "sin_PCA": [
+        0.01441760000307113,
+        0.027389599999878556,
+        0.02309810000588186
+      ],
+      "con_PCA": [
+        0.009404900018125772,
+        0.014983100001700222,
+        0.01391680000233464
+      ]
+    },
+    "rp": {
+      "sin_PCA": [
+        0.07484950000070967,
+        0.07538759999442846,
+        0.07868609999422915
+      ],
+      "con_PCA": [
+        0.017516499996418133,
+        0.016447499976493418,
+        0.017800100002205
+      ]
+    },
+    "gadf": {
+      "sin_PCA": [
+        0.0853171999915503,
+        0.08448670001234859,
+        0.0874978999781888
+      ],
+      "con_PCA": [
+        0.013675599999260157,
+        0.017479400004958734,
+        0.012161799997556955
+      ]
+    }
+  },
+  "resultados": [
+    {
+      "modelo": "SVM",
+      "representacion": "curva",
+      "PCA": false,
+      "parametros": "{\"C\": 1000, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"rbf\", \"max_iter\": -1, \"probability\": \"deprecated\", \"random_state\": null, \"shrinking\": true, \"tol\": 0.001, \"verbose\": false}",
+      "dimensiones_originales": 259,
+      "dimensiones_svm": 259,
+      "exactitud_validacion": 1.0,
+      "exactitud_prueba": 0.9979166666666667,
+      "F1_macro_prueba": 0.9979166304970573,
+      "aciertos_prueba": 479,
+      "total_prueba": 480,
+      "tiempo_ajuste_mediana_s": 0.672078200004762,
+      "tiempo_prediccion_mediana_s": 0.02309810000588186
+    },
+    {
+      "modelo": "SVM",
+      "representacion": "curva",
+      "PCA": true,
+      "parametros": "{\"C\": 1000, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": 0.03, \"kernel\": \"rbf\", \"max_iter\": -1, \"probability\": \"deprecated\", \"random_state\": null, \"shrinking\": true, \"tol\": 0.001, \"verbose\": false}",
+      "dimensiones_originales": 259,
+      "dimensiones_svm": 3,
+      "exactitud_validacion": 0.9645833333333333,
+      "exactitud_prueba": 0.9520833333333333,
+      "F1_macro_prueba": 0.9522976279119242,
+      "aciertos_prueba": 457,
+      "total_prueba": 480,
+      "tiempo_ajuste_mediana_s": 0.579291000001831,
+      "tiempo_prediccion_mediana_s": 0.01391680000233464
+    },
+    {
+      "modelo": "SVM",
+      "representacion": "rp",
+      "PCA": false,
+      "parametros": "{\"C\": 30, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"rbf\", \"max_iter\": -1, \"probability\": \"deprecated\", \"random_state\": null, \"shrinking\": true, \"tol\": 0.001, \"verbose\": false}",
+      "dimensiones_originales": 2405,
+      "dimensiones_svm": 2405,
+      "exactitud_validacion": 1.0,
+      "exactitud_prueba": 1.0,
+      "F1_macro_prueba": 1.0,
+      "aciertos_prueba": 480,
+      "total_prueba": 480,
+      "tiempo_ajuste_mediana_s": 0.4641346999851521,
+      "tiempo_prediccion_mediana_s": 0.07538759999442846
+    },
+    {
+      "modelo": "SVM",
+      "representacion": "rp",
+      "PCA": true,
+      "parametros": "{\"C\": 1000, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": 0.01, \"kernel\": \"rbf\", \"max_iter\": -1, \"probability\": \"deprecated\", \"random_state\": null, \"shrinking\": true, \"tol\": 0.001, \"verbose\": false}",
+      "dimensiones_originales": 2405,
+      "dimensiones_svm": 4,
+      "exactitud_validacion": 0.9854166666666667,
+      "exactitud_prueba": 0.9895833333333334,
+      "F1_macro_prueba": 0.9895831524852863,
+      "aciertos_prueba": 475,
+      "total_prueba": 480,
+      "tiempo_ajuste_mediana_s": 4.1467556999996305,
+      "tiempo_prediccion_mediana_s": 0.017516499996418133
+    },
+    {
+      "modelo": "SVM",
+      "representacion": "gadf",
+      "PCA": false,
+      "parametros": "{\"C\": 30, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"rbf\", \"max_iter\": -1, \"probability\": \"deprecated\", \"random_state\": null, \"shrinking\": true, \"tol\": 0.001, \"verbose\": false}",
+      "dimensiones_originales": 2504,
+      "dimensiones_svm": 2504,
+      "exactitud_validacion": 1.0,
+      "exactitud_prueba": 1.0,
+      "F1_macro_prueba": 1.0,
+      "aciertos_prueba": 480,
+      "total_prueba": 480,
+      "tiempo_ajuste_mediana_s": 0.4500400999968406,
+      "tiempo_prediccion_mediana_s": 0.0853171999915503
+    },
+    {
+      "modelo": "SVM",
+      "representacion": "gadf",
+      "PCA": true,
+      "parametros": "{\"C\": 1000, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"rbf\", \"max_iter\": -1, \"probability\": \"deprecated\", \"random_state\": null, \"shrinking\": true, \"tol\": 0.001, \"verbose\": false}",
+      "dimensiones_originales": 2504,
+      "dimensiones_svm": 4,
+      "exactitud_validacion": 0.94375,
+      "exactitud_prueba": 0.9520833333333333,
+      "F1_macro_prueba": 0.9517811282517165,
+      "aciertos_prueba": 457,
+      "total_prueba": 480,
+      "tiempo_ajuste_mediana_s": 3.970238200010499,
+      "tiempo_prediccion_mediana_s": 0.013675599999260157
+    }
+  ]
+}

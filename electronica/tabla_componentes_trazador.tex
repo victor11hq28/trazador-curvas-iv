@@ -1,0 +1,116 @@
+% Paquetes del preámbulo: array, booktabs, longtable y setspace.
+% Sustituir la tabla anterior por este bloque o cargarlo mediante \input.
+%
+% Fuentes de precios referenciales, consultadas el 9 de diciembre de 2026.
+% INA226: https://hifisac.com/shop/ina226-monitor-de-corriente-de-voltaje-ina226-interfaz-iic-12c-0-36v-20amperios-4122
+% INA219: https://www.electronicsperu.com/product/modulo-sensor-de-corriente-y-voltaje-ina219-i2c/
+% H11L1M: https://www.tme.com/pe/es/katalog/optoacopladores-salida-digital_112294/
+% AO3401A: https://www.tme.com/pe/es/details/ao3401a/transistores-con-canal-p-smd/alpha-omega-semiconductor/
+% ICL7660SCBAZ-T: https://www.tme.com/pe/es/details/icl7660scbaz-t/reguladores-de-tension-circuitos-cc-cc/renesas-intersil/
+% TLC271CP: https://www.digikey.com/es/products/base-product/texas-instruments/296/TLC271/6569
+% Tipo de cambio usado para presupuestar: S/ 3.47 por USD.
+% https://www.dolarperuhoy.pe/precio-dolar-peru/2026-12-09
+% TLP250 y precios base de condensadores: https://volamper.com/catalogo
+% LM331N (referencia de presupuesto para VF: U1): https://sawers.com.pe/lm331-convertidor-de-voltaje-a-frecuencia?limit=50&page=2&tag=ver
+% 6N137: https://mtlab.pe/producto/ie02/
+% 1N4002: https://www.electromania.pe/producto/diodo-1n4002/
+% KF301-2P: https://sawers.com.pe/borneras-y-conectores/bornera-dos-pines-conector-5mm?limit=50
+% Trimmer: https://hifisac.com/shop/trimpot-3296w-multivuelta-de-precision-potenciometro-10-250ppm-3296w-3257
+% Módulo buck de referencia: https://www.lcprojects-peru.com/productos/modulo-regulador-lm2596-step-down/
+
+\begingroup
+\singlespacing
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\centering\arraybackslash}p{1.25cm}
+    >{\raggedright\arraybackslash}p{3.10cm}
+    >{\raggedright\arraybackslash}p{\dimexpr\textwidth-7.30cm-8\tabcolsep\relax}
+    >{\centering\arraybackslash}p{1.45cm}
+    >{\centering\arraybackslash}p{1.50cm}@{}}
+\caption{Lista preliminar de componentes del trazador I--V.}
+\label{tab:componentes}\\
+\toprule
+Circuito & Identificador & Nombre & Cantidad & Precio (S/)\\
+\midrule
+\endfirsthead
+\toprule
+Circuito & Identificador & Nombre & Cantidad & Precio (S/)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CA & --- & Celdas de litio 604050 de $3.7\,\mathrm{V}$ y $1500\,\mathrm{mAh}$ para batería 2S & 2 celdas & 37\\
+CA & --- & Módulo BMS HX-2S-D20 & 1 & 8\\
+CA & --- & Módulo cargador 2S USB-C, $8.4\,\mathrm{V}$ & 1 & 7\\
+CA & --- & Módulo DC--DC reductor, modelo por verificar & 1 & $9.50^{*}$\\
+CA & S1: U13\newline VF: U13 & Convertidor DC--DC aislado B0505S-1WR2 & 2 & 5\\
+CA & S1: U14 & Convertidor DC--DC aislado B0512S-1W & 1 & 8\\
+CA & CA: Q2 & MOSFET P AO3401A & 1 & $1.15^{*}$\\
+CA & CA: Q1 & Transistor NPN 2N3904 & 1 & 0.5\\
+CA & CA: P1, P2 & Bornera KF301-2P & 2 & $1.20^{*}$\\
+CA & --- & Interruptor general & 1 & 1\\
+CA & --- & Módulo monitor de tensión y corriente INA226 (batería) & 1 & $25.00^{*}$\\
+\midrule
+CP & S1: U10, U11 & Bornera de potencia HB9500-2P, $80\,\mathrm{V}$--$30\,\mathrm{A}$ & 2 & 4\\
+CP & S1: U12 & Bornera HB9500SS-9.5-4P & 1 & 2\\
+CP & S1: P2 & Bornera KF301-2P & 1 & 0.70\\
+CP & S1: U1, U2 & Darlington NPN BDW93C & 2 & 14\\
+CP & S1: U3, U4 & Darlington PNP BD680 & 2 & 3\\
+CP & S1: Q2 & MOSFET N IRF3205, rama de cortocircuito & 1 & 6\\
+\midrule
+CC & S1: P1, P3--P5 & Bornera KF301-2P & 4 & 2.80\\
+CC & S1: X1, X4 & Bornera KF301-3P (una de las tres pendiente de identificar) & 3 & 3\\
+CC & S1: P8 & Conector de dos pines para la entrada del TLP250, modelo por verificar & 1 & $0.60^{*}$\\
+CC & S1: U5, U21 & Optoacoplador Schmitt H11L1M & 2 & $2.92^{*}$\\
+CC & S1: U15 & Controlador de compuerta aislado TLP250 & 1 & $2.50^{*}$\\
+CC & S1: U16 & Inversor lógico 74HC04D & 1 & 2\\
+CC & S1: U17 & Amplificador operacional MCP6002-I/P & 1 & 10\\
+CC & S1: C2 & Condensador de $100\,\mathrm{nF}$ & 1 & $0.10^{*}$\\
+CC & S1: C1, C4, C5\newline VF: C2 & Condensador de $1\,\mu\mathrm{F}$ & 4 & $1.20^{*}$\\
+CC & VF: P1--P3, P5 & Bornera KF301-2P & 4 & $2.40^{*}$\\
+CC & VF: U1 & Convertidor tensión--frecuencia, LM331N como referencia por confirmar & 1 & $3.50^{*}$\\
+CC & VF: U2 & Optoacoplador 6N137 & 1 & $3.00^{*}$\\
+CC & VF: U3 & Inversor de tensión ICL7660SCBA & 1 & $8.15^{*}$\\
+CC & VF: U4 & Amplificador operacional TLC271CP & 1 & $6.30^{*}$\\
+CC & VF: D1 & Diodo 1N4002 & 1 & $0.10^{*}$\\
+CC & VF: C1 & Condensador de $10\,\mathrm{nF}$ & 1 & $0.30^{*}$\\
+CC & VF: C3 & Condensador de $5\,\mathrm{nF}$ & 1 & $0.30^{*}$\\
+CC & VF: C4, C5 & Condensador de $10\,\mu\mathrm{F}$ indicado entre paréntesis, valor por confirmar & 2 & $0.60^{*}$\\
+CC & --- & Módulo sensor de corriente ACS712 de $30\,\mathrm{A}$ (panel bajo ensayo) & 1 & 20\\
+CC & --- & Módulo monitor de tensión y corriente INA219 (celda auxiliar) & 1 & $15.00^{*}$\\
+CC & --- & Sensor de temperatura DS18B20 & 1 & 10\\
+CC & --- & Celda fotovoltaica auxiliar & 1 & 10\\
+CC & --- & LED verde & 1 & 0.5\\
+\midrule
+Gen & S1: R1, R2, R4,\newline R7--R18, U9 & Resistencias fijas de $1/4\,\mathrm{W}$ para control y compuerta & 16 & $4.00^{*}$\\
+Gen & CA: R1--R3 & Resistencias fijas de $1/4\,\mathrm{W}$ para conmutación de alimentación & 3 & $0.75^{*}$\\
+Gen & VF: R1--R11\newline (R6 aparece dos veces) & Resistencias fijas de $1/4\,\mathrm{W}$ para el convertidor tensión--frecuencia & 12 & $3.00^{*}$\\
+Gen & VF: VR1 & Potenciómetro de ajuste, valor por confirmar & 1 & $1.10^{*}$\\
+Gen & --- & Resistencia de potencia de $25\,\mathrm{W}$, $1.2\,\Omega$ & 1 & 4\\
+Gen & --- & Resistencia de potencia de $25\,\mathrm{W}$, $10\,\Omega$ & 1 & 2\\
+Gen & --- & Resistencia de potencia de $25\,\mathrm{W}$, $12\,\Omega$ & 1 & 2\\
+\midrule
+CD & & Microcontrolador ESP32 & 1 & 30\\
+CD & & Condensador de $100\,\mathrm{nF}$ & 4 & 1.8\\
+CD & & Condensador de $1\,\mu\mathrm{F}$ & 5 & 5\\
+CD & & Condensador de $4.7\,\mu\mathrm{F}$ & 1 & 1\\
+\midrule
+Conex. & --- & Juego de conectores MC4 macho y hembra y cable solar de $6\,\mathrm{mm}^{2}$ & 1 & 20\\
+\end{longtable}
+
+\noindent\textit{Notas.}
+S1 corresponde a la hoja de doble rama y control, VF a la hoja del sensor tensión--frecuencia
+y CA a la figura 15 del informe. El guion largo indica que no se encontró un designador verificable.
+En S1, U7 y U8 son las dos posiciones de carga, con valores sin rotular.
+Las resistencias de potencia de $1.2\,\Omega$, $10\,\Omega$ y $12\,\Omega$ se conservan
+como figuran en el listado de compra. U9 es la resistencia de compuerta de $10\,\Omega$.
+En VF, los dos símbolos R6 indican $2.2\,\mathrm{k}\Omega$ y $100\,\mathrm{k}\Omega$.
+
+\smallskip
+\noindent Los precios son importes por fila. El asterisco indica un estimado en soles, sin envío.
+Para las 31 resistencias fijas de Gen se tomó como base el importe del lote inicial
+de 20 por S/ 5. La referencia LM2506 del listado inicial corresponde a un
+serializador/deserializador. Se usó el precio de un módulo LM2596 para el presupuesto.
+El modelo del reductor está pendiente de confirmar.
+\par
+\endgroup

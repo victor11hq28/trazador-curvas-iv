@@ -1,0 +1,35 @@
+{
+  "estado": "verificado_en_placa",
+  "puerto": "COM5",
+  "casos": 4,
+  "servidor_http": "ESP32, peticiones a su propio servidor",
+  "diagnosticos": [
+    {
+      "id": 13,
+      "resultado": "saludable"
+    },
+    {
+      "id": 14,
+      "resultado": "sombreado_parcial"
+    },
+    {
+      "id": 15,
+      "resultado": "aumento_Rs"
+    },
+    {
+      "id": 16,
+      "resultado": "disminucion_Rsh"
+    }
+  ],
+  "memoria_heap_libre_bytes": 204236,
+  "memoria_heap_minima_bytes": 178316,
+  "comprobaciones": [
+    "página",
+    "estado vacío",
+    "inicio",
+    "solicitud simultánea",
+    "resultado de cuatro barridos",
+    "relectura del último barrido"
+  ],
+  "pendiente": "Apertura desde un celular conectado a la red Trazador-IV."
+}

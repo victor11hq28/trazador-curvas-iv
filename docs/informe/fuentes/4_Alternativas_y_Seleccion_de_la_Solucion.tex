@@ -1,0 +1,29 @@
+% =========================================================
+% 4. ALTERNATIVAS Y SELECCIÓN
+% =========================================================
+\section{Selección de la solución}
+
+De acuerdo con el estado del arte presentado en la
+sección~\ref{sec: Estado_de_Arte}, se consideran las siguientes
+alternativas para controlar el punto de operación del módulo
+durante el trazado de la curva I--V:
+
+\begin{itemize}
+    \item Carga electrónica de doble rama con transistores
+    Darlington y MOSFET.
+    \item Convertidor DC--DC SEPIC.
+    \item Convertidor DC--DC Ćuk.
+\end{itemize}
+
+Como propuesta inicial, se considera una carga activa lineal de
+doble rama con transistores Darlington, un MOSFET para aproximar
+la condición de cortocircuito y un circuito de desconexión activa,
+tomando como referencia las implementaciones revisadas
+\cite{Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer,Enhanced_Photovoltaic_Panel_Diagnostics}.
+
+En esas implementaciones se reportan barridos inferiores a un segundo,
+con tiempos de entre $100\,\mathrm{ms}$ y $250\,\mathrm{ms}$, y
+configuraciones con un número fijo de puntos, como $N=128$
+\cite{Enhanced_Photovoltaic_Panel_Diagnostics,Design_of_a_Portable_Low_Cost_I_V_Curve_Tracer}.
+
+Se seleccionó la doble rama por la posibilidad de controlar por separado dos escalas de corriente y de mantener cada mando constante durante la adquisición. A cambio, los transistores y resistencias deben disipar la potencia absorbida. El tiempo del artículo es una referencia externa. La versión desarrollada trabaja con el Singfo separado de la instalación. El relé alimenta la electrónica de la placa y no realiza la desconexión activa de un módulo dentro de una cadena.

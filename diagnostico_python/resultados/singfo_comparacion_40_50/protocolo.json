@@ -1,0 +1,113 @@
+{
+  "estado": "validacion_completada",
+  "datos": "simulacion_singfo_sfm85w\\datos_1200",
+  "puntos": [
+    40,
+    50
+  ],
+  "curvas_entrenamiento": 720,
+  "curvas_validacion": 240,
+  "curvas_prueba_reservada": 240,
+  "PCA": false,
+  "remuestreo": "Directo del barrido bruto entre 0 V y Voc.",
+  "rp": {
+    "dimension": 2,
+    "tau": 1,
+    "lado": "N-1"
+  },
+  "gadf": {
+    "lado": "N"
+  },
+  "candidatos_por_resolucion": 244,
+  "bosque": {
+    "arboles": 300,
+    "max_features": "sqrt",
+    "candidatos_por_representacion": 6
+  },
+  "criterio_seleccion": "F1 macro de validación, exactitud, menor N cuando hay empate.",
+  "tiempos": "Un hilo en PC. Mediana de tres tandas de predict con entradas preparadas. Latencia individual media por tanda de 60 curvas.",
+  "preparacion_completa_s": {
+    "40": 0.9844628000282682,
+    "50": 0.9526060000061989
+  },
+  "seleccion": {
+    "descriptores": {
+      "puntos": 40,
+      "representacion": "descriptores",
+      "modelo": "SVM",
+      "dimensiones": 8,
+      "candidato": 31,
+      "parametros": "{\"C\": 1000, \"gamma\": \"scale\"}",
+      "F1_macro_validacion": 0.9958330439613863,
+      "exactitud_validacion": 0.9958333333333333,
+      "aciertos_validacion": 239,
+      "aciertos_sombra": 60,
+      "tiempo_ajuste_s": 0.02773550001438707,
+      "tiempo_predict_lote_s": 0.005119199980981648,
+      "candidatos_probados": 35,
+      "tiempo_busqueda_s": 0.9179390000062995,
+      "mediana_predict_240_s": 0.001978199987206608,
+      "media_por_curva_ms": 0.2025033337607359
+    },
+    "curva": {
+      "puntos": 40,
+      "representacion": "curva",
+      "modelo": "SVM",
+      "dimensiones": 43,
+      "candidato": 19,
+      "parametros": "{\"C\": 30, \"gamma\": 0.1}",
+      "F1_macro_validacion": 1.0,
+      "exactitud_validacion": 1.0,
+      "aciertos_validacion": 240,
+      "aciertos_sombra": 60,
+      "tiempo_ajuste_s": 0.02507329999934882,
+      "tiempo_predict_lote_s": 0.0040645000408403575,
+      "candidatos_probados": 35,
+      "tiempo_busqueda_s": 1.5088296000030823,
+      "mediana_predict_240_s": 0.00857250002445653,
+      "media_por_curva_ms": 0.4222250000263254
+    },
+    "rp": {
+      "puntos": 40,
+      "representacion": "rp",
+      "modelo": "SVM",
+      "dimensiones": 1525,
+      "candidato": 12,
+      "parametros": "{\"C\": 10, \"gamma\": 0.01}",
+      "F1_macro_validacion": 1.0,
+      "exactitud_validacion": 1.0,
+      "aciertos_validacion": 240,
+      "aciertos_sombra": 60,
+      "tiempo_ajuste_s": 0.12565830000676215,
+      "tiempo_predict_lote_s": 0.057088300003670156,
+      "candidatos_probados": 35,
+      "tiempo_busqueda_s": 11.536128700012341,
+      "mediana_predict_240_s": 0.0256599000422284,
+      "media_por_curva_ms": 0.31464500061701983
+    },
+    "gadf": {
+      "puntos": 40,
+      "representacion": "gadf",
+      "modelo": "SVM",
+      "dimensiones": 1604,
+      "candidato": 21,
+      "parametros": "{\"C\": 100, \"gamma\": \"scale\"}",
+      "F1_macro_validacion": 1.0,
+      "exactitud_validacion": 1.0,
+      "aciertos_validacion": 240,
+      "aciertos_sombra": 60,
+      "tiempo_ajuste_s": 0.048007900011725724,
+      "tiempo_predict_lote_s": 0.014178599987644702,
+      "candidatos_probados": 35,
+      "tiempo_busqueda_s": 12.520118799991906,
+      "mediana_predict_240_s": 0.018498399993404746,
+      "media_por_curva_ms": 0.48037499946076423
+    }
+  },
+  "sha256": {
+    "curvas.mat": "5fd4453d150657414dbedd337d2503df8e8f83940171ae412de1a36aaf70e9e6",
+    "curvas_256_puntos.csv": "082c96f73ee51cef64a7f4bfbb55e4dd8019a15d00c11418e2734cda7dd77375",
+    "escenarios.csv": "b8efb4ec6bd8ef134770fb77baf0d8c5e6df94d8e5be3b42b3cc0a4455b066a2"
+  },
+  "modelos_sha256": "3535344b698d61d6ff31366c2396b74f65ee3e14daf50bc63d4a94dc412a2123"
+}

@@ -1,0 +1,62 @@
+{
+  "estado": "completado",
+  "fecha_utc": "2026-11-15T17:07:16.019754+00:00",
+  "datos": "simulacion_tensite\\datos_2400",
+  "curvas": 2400,
+  "grupos": 600,
+  "particiones": {
+    "entrenamiento": 1440,
+    "prueba": 480,
+    "validacion": 480
+  },
+  "puntos": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    128,
+    160,
+    200,
+    256
+  ],
+  "referencia": "Poligonal de muestras brutas positivas y cruce interpolado I=0.",
+  "dominio": "[0,Voc] propio de cada curva; no se corrige a STC.",
+  "remuestreo": "Interpolacion lineal uniforme; dos rutas: bruta->N y bruta->256->N.",
+  "error_area": "100 * integral(abs(I_original-I_N),dV) / integral(I_original,dV).",
+  "integracion": "Exacta entre poligonales, incluyendo cruces de su diferencia.",
+  "pruebas_geometria": "Rectas, cancelacion, quiebre conocido e invariancia de escala.",
+  "datos_sha256": {
+    "curvas.mat": "4e0ef1475d59fae24de1e41493cd70d2dd7071e1ac316927efeb2d3ebef7e142",
+    "escenarios.csv": "a6027ed0e7b9c7001fe1f3b65e3bb83277562e971d5cc760beb6590e2243ef1d",
+    "curvas_256_puntos.csv": "f13a9119b67856fe96212a3be86fd347b9822904c116eb28b9a0920f3c632be2"
+  },
+  "protegidos_sha256": {
+    "diagnostico_python\\resultados\\dataset_2400\\modelos.joblib": "d0ae5b3a251958581c8e740388a2f4de8a01bc2c742deee4d6bb10b1e150ce58",
+    "diagnostico_python\\resultados\\dataset_2400_rp_gadf\\modelos.joblib": "02fe73f4565876f0500ccacc9b62dc02e273a033ea237266231c19ad18d0c222",
+    "firmware\\prueba_diagnostico_esp32\\curvas_demo.h": "06e1ec2622e3e3b355bd9b62690c039e4aaa841a12b533645ff13e0f6245f6e8",
+    "firmware\\prueba_diagnostico_esp32\\modelo_svm.h": "ed58f1098bbda2edaf4ed659533f601016b899477f1ce2743d7a4ddc29dc9aca",
+    "firmware\\prueba_diagnostico_esp32\\procesamiento_svm.h": "5afed74a8f17dfde90a4b221055bde5acc56b1c6a35770d626fffe325318ab90",
+    "firmware\\prueba_diagnostico_esp32\\prueba_diagnostico_esp32.ino": "01cdf6d1ac68c0404086cbebb1d1fb150d95d0cbb373aeb6cee3d4a8148a9492"
+  },
+  "codigo_sha256": "a4092fad2ca0f37d93052c1a9e8e0bbabaf1bd45783a702e87de87a47ace253f",
+  "versiones": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "h5py": "3.14.0",
+    "matplotlib": "3.10.9"
+  },
+  "registros": 33600,
+  "integridad_verificada": true,
+  "originales_256_reproducidos": 2400,
+  "muestras_brutas_min": 1051,
+  "muestras_brutas_max": 1404,
+  "muestras_referencia_min": 844,
+  "muestras_referencia_max": 1305,
+  "segundos": 9.59641250000277
+}

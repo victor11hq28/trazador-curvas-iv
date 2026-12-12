@@ -1,0 +1,28 @@
+\section{Discusión de resultados y conclusiones}
+\subsection{Interpretación de los resultados}
+La prueba del Singfo mostró que la forma de la curva aporta información que se pierde al observar solamente sus extremos. En el piloto de sombreado, la caída de potencia superó la mitad del valor de referencia aunque la corriente de cortocircuito casi no varió. El clasificador distinguió los 60 casos de sombreado de prueba, pero dejó pasar tres anomalías resistivas. Para una inspección de campo, una predicción saludable requiere corroboración si la potencia difiere de la esperada.
+
+La simulación y la adquisición física tienen alcances diferentes. El modelo impone tensión y recorre el tramo generador completo. El prototipo impone una corriente limitada por el circuito de mando. Con los valores de diseño, la doble rama solo alcanza aproximadamente el 57~\% de la corriente nominal de máxima potencia. En esas condiciones, interpretar la mayor potencia registrada como la potencia máxima del panel introduciría un sesgo. El rechazo de curvas incompletas evita atribuir a una falla del módulo una limitación del trazador.
+
+\subsection{Conclusiones}
+\begin{enumerate}
+\item El modelo Singfo reprodujo los valores nominales y superó los once casos de control. La estructura de dos subcadenas y los coeficientes térmicos requieren contraste con el módulo físico.
+\item La SVM de 50 puntos obtuvo 237 aciertos sobre 240 curvas de prueba simuladas. La transferencia a mediciones reales sigue abierta por la diferencia entre el barrido ideal y el muestreo del prototipo.
+\item La integración de software permite conservar cada par y su contexto ambiental. El cambio al INA226 resuelve la selección del canal de tensión en el diseño. Quedan por contrastar la lectura del nuevo sensor y la calibración de corriente e irradiancia.
+\item La prioridad de diseño es ampliar la región controlable de la carga y verificar su respuesta térmica. Aumentar solo el número de puntos o el ciclo útil no garantiza alcanzar la rodilla.
+\end{enumerate}
+
+\subsection{Criterios normativos y verificación pendiente}
+La revisión se limita al alcance publicado de las normas. El proyecto identifica las siguientes correspondencias y evidencias necesarias.
+
+\begin{table}[H]\centering\small
+\caption{Referencias técnicas aplicables al instrumento y a su PCB.}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}YY@{}}\toprule
+Referencia & Evidencia del proyecto & Verificación pendiente\\\midrule
+\href{https://webstore.iec.ch/en/publication/32004}{IEC 60904-1:2020} & El diseño registra pares I--V, extremos, irradiancia y temperatura. & Ejecutar el procedimiento de medida con referencia trazable, comprobar estabilidad y cuantificar incertidumbre.\\
+\href{https://webstore.iec.ch/en/publication/61766}{IEC 60891:2021} & El software conserva las condiciones ambientales junto con la curva. & Determinar los coeficientes y verificar la corrección de curvas medidas por temperatura e irradiancia. El remuestreo no aplica esta corrección.\\
+\href{https://www.ipc.org/TOC/IPC-2152.pdf}{IPC-2152} & El diseño identifica las trayectorias de corriente y el valor nominal de 5,33~A en cortocircuito. & Contrastar anchos mínimos y espesor de cobre con el aumento térmico admisible, las capas, las vías y las condiciones de operación.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Para la PCB importa la sección efectiva del tramo más estrecho. Se debe evaluar tanto el retorno común como cada rama y comprobar los estrechamientos junto a los terminales. El esquema eléctrico no aporta anchos ni espesores de cobre fabricados. Tampoco se dispone de un ensayo térmico que permita declarar conformidad. Como referencia de esfuerzo, si los 5,33~A circularan por la resistencia de 1,2~$\Omega$, esta disiparía 34,1~W, por encima de sus 25~W nominales. Es un escenario de cálculo y no el reparto de corriente observado. El rediseño requiere revisar también el \href{https://www.st.com/resource/en/datasheet/bdw93c.pdf}{área segura de operación del BDW93C} para la duración y repetición reales del barrido.

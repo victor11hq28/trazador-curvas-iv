@@ -1,0 +1,41 @@
+{
+  "estado": "entradas_verificadas",
+  "datos": "simulacion_singfo_sfm85w\\datos_1200",
+  "curvas": 1200,
+  "grupos": 300,
+  "particiones": {
+    "entrenamiento": 720,
+    "validacion": 240,
+    "prueba": 240
+  },
+  "puntos": 256,
+  "origen_malla": "CSV de 256 puntos",
+  "dimensiones": {
+    "descriptores": 8,
+    "curva": 259,
+    "rp": 2405,
+    "gadf": 2504
+  },
+  "transformaciones": {
+    "puntos": 50,
+    "malla": "Uniforme en V/Voc, con origen en CSV de 256 puntos. Se usan 50 puntos para la transformación.",
+    "normalizacion": "Min-max por curva a [-1, 1].",
+    "rp_dimension": 2,
+    "rp_tau": 1,
+    "rp_umbral": null,
+    "gadf": "sin(phi_i - phi_j), con phi_i = arccos(u_i).",
+    "aplanado": "Por filas (orden C).",
+    "contexto": [
+      "Isc_A",
+      "Voc_V",
+      "Gref_Wm2",
+      "Tmod_C"
+    ],
+    "PCA": false
+  },
+  "PCA": false,
+  "sha256": {
+    "escenarios.csv": "b8efb4ec6bd8ef134770fb77baf0d8c5e6df94d8e5be3b42b3cc0a4455b066a2",
+    "curvas_256_puntos.csv": "082c96f73ee51cef64a7f4bfbb55e4dd8019a15d00c11418e2734cda7dd77375"
+  }
+}

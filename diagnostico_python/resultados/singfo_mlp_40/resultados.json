@@ -1,0 +1,154 @@
+{
+  "estado": "validacion_completada",
+  "puntos": 40,
+  "dimensiones": 43,
+  "PCA": false,
+  "datos": "simulacion_singfo_sfm85w\\datos_1200",
+  "particiones": {
+    "entrenamiento": 720,
+    "validacion": 240,
+    "prueba": 240
+  },
+  "prueba_reservada": true,
+  "orden_clases": [
+    "saludable",
+    "sombreado_parcial",
+    "aumento_Rs",
+    "disminucion_Rsh"
+  ],
+  "red": {
+    "activacion": "ReLU",
+    "optimizador": "L-BFGS",
+    "iteraciones_maximas": 1000,
+    "semillas": [
+      20261102,
+      20261103,
+      20261104
+    ],
+    "candidatos": 24,
+    "busqueda_s": 4.958590900001582,
+    "criterio": "Mayor F1 macro medio, mayor exactitud media y menos parámetros. La red conservada usa la primera semilla de cada arquitectura.",
+    "arquitectura": {
+      "capas": "[8]",
+      "alpha": 0.01,
+      "parametros": 388,
+      "F1_macro_medio": 1.0,
+      "exactitud_media": 1.0,
+      "aciertos_min": 240,
+      "aciertos_max": 240,
+      "convergencias": 3
+    },
+    "red_guardada": {
+      "modelo": "MLP",
+      "aciertos": 240,
+      "exactitud": 1.0,
+      "F1_macro": 1.0,
+      "aciertos_sombra": 60,
+      "capas": "[8]",
+      "alpha": 0.01,
+      "semilla": 20261102,
+      "parametros": 388,
+      "ajuste_s": 0.16289949999190867,
+      "iteraciones": 306,
+      "convergio": true
+    }
+  },
+  "registro_svm": {
+    "puntos": 40,
+    "representacion": "curva",
+    "modelo": "SVM",
+    "dimensiones": 43,
+    "candidato": 19,
+    "parametros": "{\"C\": 30, \"gamma\": 0.1}",
+    "F1_macro_validacion": 1.0,
+    "exactitud_validacion": 1.0,
+    "aciertos_validacion": 240,
+    "aciertos_sombra": 60,
+    "tiempo_ajuste_s": 0.02507329999934882,
+    "tiempo_predict_lote_s": 0.0040645000408403575,
+    "candidatos_probados": 35,
+    "tiempo_busqueda_s": 1.5088296000030823,
+    "mediana_predict_240_s": 0.00857250002445653,
+    "media_por_curva_ms": 0.4222250000263254
+  },
+  "resultados": {
+    "SVM": {
+      "modelo": "SVM",
+      "aciertos": 240,
+      "exactitud": 1.0,
+      "F1_macro": 1.0,
+      "aciertos_sombra": 60,
+      "matriz_confusion": [
+        [
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          60
+        ]
+      ],
+      "lote_240_s": 0.005190800002310425,
+      "ms_por_curva": 0.32486333414757
+    },
+    "MLP": {
+      "modelo": "MLP",
+      "aciertos": 240,
+      "exactitud": 1.0,
+      "F1_macro": 1.0,
+      "aciertos_sombra": 60,
+      "matriz_confusion": [
+        [
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          60
+        ]
+      ],
+      "lote_240_s": 0.00045579997822642326,
+      "ms_por_curva": 0.39335666709424305
+    }
+  },
+  "tiempos": "PC con un hilo y entradas preparadas. Mediana de tres repeticiones.",
+  "sha256": {
+    "curvas.mat": "5fd4453d150657414dbedd337d2503df8e8f83940171ae412de1a36aaf70e9e6",
+    "curvas_256_puntos.csv": "082c96f73ee51cef64a7f4bfbb55e4dd8019a15d00c11418e2734cda7dd77375",
+    "escenarios.csv": "b8efb4ec6bd8ef134770fb77baf0d8c5e6df94d8e5be3b42b3cc0a4455b066a2"
+  },
+  "svm_sha256": "3535344b698d61d6ff31366c2396b74f65ee3e14daf50bc63d4a94dc412a2123",
+  "mlp_sha256": "03cb23c8fc62ed7ec84020a0cf47cfab3f97a324e1cd98310ca77cddd3627722"
+}

@@ -1,0 +1,16 @@
+{
+  "estado": "compilado_cargado_y_verificado",
+  "placa": "ESP32-D0WD-V3",
+  "puerto": "COM5",
+  "fqbn": "esp32:esp32:esp32:FlashSize=4M,PartitionScheme=default,PSRAM=disabled",
+  "programa_bytes": 415876,
+  "particion_aplicacion_bytes": 1310720,
+  "ram_estatica_bytes": 34916,
+  "ram_datos_maxima_bytes": 327680,
+  "programa_pct": 31.72882080078125,
+  "ram_estatica_pct": 10.655517578125,
+  "bin_bytes": 416032,
+  "bin_sha256": "19f845b9d9a5c1b739a11f058589b7e24d46ba19aa104a90cd0148c0d9a54fc2",
+  "registro_serie_sha256": "4c42fe581c679dad095f0e215ee5aef1d34f1e643a7795afcd0b16dc2f91684b",
+  "medicion_placa_sha256": "fb18942565b7611348aba5e3d384441d078f5b27424940048c1cb31a1641a840"
+}

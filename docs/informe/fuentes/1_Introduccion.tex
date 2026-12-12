@@ -1,0 +1,27 @@
+% =========================================================
+% 1. INTRODUCCIÓN
+% =========================================================
+\section{Introducción}
+
+La caracterización de la curva corriente--voltaje (I--V) permite evaluar
+el rendimiento, detectar la degradación y estudiar fallas en generadores
+fotovoltaicos, incluyendo celdas, módulos, cadenas y arreglos, bajo
+distintas condiciones ambientales
+\cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer,Illumination_aware_low_cost_I_V_tracer}.
+
+A diferencia del seguimiento del punto de máxima potencia (MPPT), que
+opera alrededor del punto de máxima potencia, un trazador I--V registra
+la característica del módulo desde condiciones próximas al
+cortocircuito hasta el circuito abierto. La información obtenida permite
+analizar tanto sus parámetros eléctricos como la forma de la curva
+\cite{A_comprehensive_review_of_topologies_for_photovoltaic_I_V_curve_tracer}.
+
+El diagnóstico requiere considerar la irradiancia y la temperatura
+debido a que sus variaciones también modifican las curvas. Por ello,
+el proyecto integra la adquisición de las variables eléctricas y
+ambientales con un procedimiento de análisis orientado a diferenciar
+las condiciones estudiadas.
+
+El caso de estudio es el Singfo SFM85W de 85~W. La pregunta central es si 50 pares de tensión y corriente permiten reconocer una anomalía y si la etapa electrónica puede situar esos puntos en las regiones que contienen la información necesaria. Para responder se estudian por separado el modelo del panel, el alcance de la carga y el software de diagnóstico.
+
+El trabajo distingue los resultados de simulación de las observaciones de banco. La avería del convertidor tensión--frecuencia motivó el cambio de la adquisición de voltaje. Esta revisión documenta la solución con INA226, las pruebas de software y el alcance de la verificación experimental.

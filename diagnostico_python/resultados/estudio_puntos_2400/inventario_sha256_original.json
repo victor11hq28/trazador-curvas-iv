@@ -1,0 +1,15 @@
+{
+  "diagnostico_python/resultados/estudio_puntos_2400/distribucion_50_puntos.png": "4d3cc97a814310e465d15a5542c1a15410ba3c0fef83217c2fb7b3de3cd58d6a",
+  "diagnostico_python/resultados/estudio_puntos_2400/error_area_por_clase.png": "e81405216c92a267b2068ea53d21f4e4222a4ed984ce67300e78a5d1a6222e4a",
+  "diagnostico_python/resultados/estudio_puntos_2400/error_area_vs_puntos.png": "cfde2ac46e4a4c5463de9e56f7e73d5822626b768cd08970ba60c7c150332ba2",
+  "diagnostico_python/resultados/estudio_puntos_2400/error_por_curva.csv": "7a73ed5f4abbc65cc5907c2563e88a0a275ed7370d15fed5b6fd9b3c522272cf",
+  "diagnostico_python/resultados/estudio_puntos_2400/PARA_INFORME_FINAL.md": "7b523bf873c763f8922996ceb91ead19e340c6a5232f5fdcaadb15963bb264a1",
+  "diagnostico_python/resultados/estudio_puntos_2400/peores_curvas_50_puntos.png": "698a1dea70aeb1226db7e6f0d8ba03ea21df6d41e2935f6e4ded172e8936cd83",
+  "diagnostico_python/resultados/estudio_puntos_2400/protocolo.json": "52e5e96c7c8cb81faeefdee3198cb0526ae6e38f682d96d73358569d394ecd91",
+  "diagnostico_python/resultados/estudio_puntos_2400/README.md": "b90b1a0ca1a7e596ebcb912e8a7c3bba5694fb66f43cafb3b7dea8def3eba153",
+  "diagnostico_python/resultados/estudio_puntos_2400/resumen.csv": "2de1f3b79fb71d4bd80fb12201e347b3c207ec45bd21b619bdcd89678b44a524",
+  "diagnostico_python/resultados/estudio_puntos_2400/resumen_por_clase.csv": "cc5e2c1098db45a24b6cd40b5bb6feccaa58e91e1bb637c1f876873941d257fd",
+  "diagnostico_python/resultados/estudio_puntos_2400/resumen_por_particion.csv": "1be0e77249c472ffe484a322207fdc95516f96306321d4b97ee8d8e58a1d54c1",
+  "diagnostico_python/resultados/estudio_puntos_2400/verificacion.json": "dc1023e0e129bbc086d8f34794145d6a37f906c9f816d4cbf9d11e1cf8c0758b",
+  "diagnostico_python/analizar_puntos.py": "a4092fad2ca0f37d93052c1a9e8e0bbabaf1bd45783a702e87de87a47ace253f"
+}

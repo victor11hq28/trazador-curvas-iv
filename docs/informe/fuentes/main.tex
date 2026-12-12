@@ -1,0 +1,143 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================
+% CONFIGURACIÓN GENERAL
+% =========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,main=spanish]{babel}
+\usepackage[document]{ragged2e}
+
+\usepackage[
+    left=2.5cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=3cm
+]{geometry}
+
+\usepackage{amsmath}
+\usepackage{amssymb,amsfonts,latexsym,cancel}
+\usepackage{physics}
+\usepackage{textcomp}
+
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{float}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage{colortbl}
+
+% =========================================================
+% BIBLIOGRAFÍA
+% =========================================================
+\usepackage{csquotes}
+\usepackage[style=ieee,backend=biber]{biblatex}
+
+% Este archivo debe contener las referencias de ambos entregables.
+\addbibresource{referencias.bib}
+\DefineBibliographyStrings{spanish}{artno={art\adddot\addspace n\adddot}}
+
+% =========================================================
+% HIPERVÍNCULOS
+% =========================================================
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={Trazador de curvas I-V: metodología, dimensionamiento e implementación}
+}
+
+% =========================================================
+% FORMATO Y COMANDOS
+% =========================================================
+\onehalfspacing
+\spanishdecimal{.}
+
+\addto\captionsspanish{
+    \renewcommand{\tablename}{Tabla}
+}
+
+\definecolor{unired}{RGB}{128,0,0}
+\definecolor{techgray}{RGB}{60,60,60}
+
+\newcommand{\marcar}{\cellcolor{gray!30}}
+
+% Campos pendientes; permite escribir guiones bajos.
+\newcommand{\campo}[1]{\texttt{[\detokenize{#1}]}}
+
+% Columna flexible alineada a la izquierda.
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\headheight}{16pt}
+\setlength{\emergencystretch}{2em}
+
+% =========================================================
+% DOCUMENTO
+% =========================================================
+\begin{document}
+
+\hypersetup{pageanchor=false}\include{caratula}\hypersetup{pageanchor=true}
+
+\justify
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Universidad Nacional de Ingeniería}
+\fancyhead[R]{Facultad de Ciencias}
+\fancyfoot[C]{\thepage}
+
+%\include{0_resumen}
+% Descomentar si se desea mostrar el índice.
+\begin{abstract}
+Este trabajo estudia la capacidad de un trazador de doble rama para caracterizar el módulo Singfo SFM85W de 85~W. El diseño combina dos cargas Darlington, un MOSFET de cortocircuito y un ESP32 que envía 50 pares de tensión y corriente a una aplicación Bluetooth. El modelo de un diodo reprodujo los puntos de placa y permitió comparar cuatro condiciones en 1\,200 curvas simuladas. En 240 curvas de prueba, el clasificador acertó 237 casos, incluidos los 60 de sombreado parcial. Las tres confusiones correspondieron a cambios resistivos que el modelo clasificó como saludables. El análisis de la carga identificó una restricción independiente del clasificador. Con 3~V de mando por rama, la corriente ideal conjunta alcanza 2,75~A, frente a los 4,83~A del punto nominal de máxima potencia. Estos resultados delimitan lo que puede demostrarse en simulación y la modificación que requiere el prototipo antes de validar el diagnóstico con mediciones del panel.
+\end{abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+\input{1_Introduccion}
+
+\input{2_Estado_de_Arte}
+
+\input{3_Problema_y_Objetivos}
+
+\input{4_Alternativas_y_Seleccion_de_la_Solucion}
+
+\input{5_Arquitectura_Funcional_Del_Sistema}
+
+\input{6_Fundamento_Teorico}
+
+\input{7_Metodologia}
+
+\input{8_Integracion}
+
+\input{9_Validacion}
+
+\input{10_Discusiones y conclusiones}
+% =========================================================
+% 8. REFERENCIAS
+% =========================================================
+\clearpage
+\printbibliography[
+    heading=bibnumbered,
+    title={Referencias}
+]
+
+
+
+\end{document}
+
+
