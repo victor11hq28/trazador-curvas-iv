@@ -1,27 +1,28 @@
 function E = escenarios_tensite(dest)
-% Prepara la tabla de condiciones para 1200 simulaciones.
+% Prepara la tabla de condiciones para un nuevo lote de 2400 simulaciones.
 % Cada grupo tiene cuatro casos con la misma irradiancia de referencia
 % y la misma temperatura. Devuelve E y guarda sus condiciones en escenarios.csv.
+% El lote anterior de 1200 curvas se conserva en datos, sin modificaciones.
 
 if nargin < 1
     raiz = fileparts(fileparts(mfilename('fullpath')));
-    dest = fullfile(raiz, 'datos');
+    dest = fullfile(raiz, 'datos_2400');
 end
 
-% 1. Generar 300 combinaciones de irradiancia y temperatura
+% 1. Generar 600 combinaciones de irradiancia y temperatura
 
-rs = RandStream('mt19937ar', 'Seed', 20261102);
-N = 300;
+rs = RandStream('mt19937ar', 'Seed', 20261112);
+N = 600;
 
 g = 400 + 600 * ((randperm(rs, N)' - 1 + rand(rs, N, 1)) / N);  
 t = 15 + 40 * ((randperm(rs, N)' - 1 + rand(rs, N, 1)) / N);    
 
-% 2. Repartir los grupos entre entrenamiento, validación y prueba
+% 2. Repartir los grupos: 360 de entrenamiento, 120 de validación y 120 de prueba
 
 orden = randperm(rs, N);
 part = repmat("prueba", N, 1);
-part(orden(1:180)) = "entrenamiento";
-part(orden(181:240)) = "validacion";
+part(orden(1:360)) = "entrenamiento";
+part(orden(361:480)) = "validacion";
 
 % 3. Elegir la severidad de cada anomalía
 
@@ -30,9 +31,9 @@ ratio = 0.2 + 0.6 * ((randperm(rs, N)' - 1 + rand(rs, N, 1)) / N);
 kr = 1.25 + 1.75 * ((randperm(rs, N)' - 1 + rand(rs, N, 1)) / N);
 kh = 0.1 + 0.7 * ((randperm(rs, N)' - 1 + rand(rs, N, 1)) / N);
 
-% Preparar 100 casos de sombra para cada una de las tres subcadenas.
+% Preparar 200 casos de sombra para cada una de las tres subcadenas.
 % Después se mezcla el orden para repartirlos entre los grupos.
-gruposSombra = repmat((1:3)', 100, 1);
+gruposSombra = repmat((1:3)', 200, 1);
 gruposSombra = gruposSombra(randperm(rs, N));
 
 % 4. Preparar las cuatro filas de cada grupo

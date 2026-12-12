@@ -1,1 +1,8 @@
 simulacion_tensite/datos/curvas.mat filter=lfs diff=lfs merge=lfs -text
+simulacion_tensite/datos_2400/curvas.mat filter=lfs diff=lfs merge=lfs -text
+simulacion_singfo_sfm85w/datos_1200/curvas.mat filter=lfs diff=lfs merge=lfs -text
+*.csv -text
+*.joblib binary
+*.slx binary
+*.h -text
+app_trazador/*.js -text

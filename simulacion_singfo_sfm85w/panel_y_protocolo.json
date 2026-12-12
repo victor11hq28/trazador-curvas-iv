@@ -1,0 +1,167 @@
+{
+  "estado": "nominales_confirmados_por_usuario; modelo preliminar con hipotesis documentadas",
+  "fecha_revision": "2026-11-29",
+  "panel": {
+    "fabricante": "Singfo Solar",
+    "modelo": "SFM85W",
+    "sistema": "SFA 2 del CTIC",
+    "Pnom_W": 85,
+    "aclaracion_usuario": "Powermaxi fue error de transcripcion de la palabra porque; no es otra marca."
+  },
+  "nominales": {
+    "Voc_V": 21.5,
+    "Isc_A": 5.33,
+    "Vmp_V": 17.6,
+    "Imp_A": 4.83,
+    "estado": "confirmados: el usuario indica que transcribio directamente la etiqueta del panel",
+    "fuente": "Etiqueta del modulo fisico SFM85W, lectura directa comunicada por el usuario el 2026-11-29.",
+    "Pmp_producto_W": 85.00800000000001,
+    "FF_desde_Pnom": 0.7417426589292727,
+    "FF_desde_Vmp_Imp": 0.7418124700030543,
+    "Rmp_ohm": 3.6438923395445135,
+    "condiciones_STC": "25 C y 1000 W/m2 como interpretacion nominal habitual, pendiente contrastar con etiqueta/ficha"
+  },
+  "configuracion_fisica": {
+    "Ns": null,
+    "numero_diodos_bypass": null,
+    "celdas_por_subcadena": null,
+    "distribucion_subcadenas": null,
+    "estado": "La estructura exacta del modulo no esta documentada. Ver hipotesis_modelo_preliminar; no copiar 3x24 del Tensite."
+  },
+  "coeficientes_termicos": {
+    "alpha_Isc_pct_C": null,
+    "beta_Voc_pct_C": null,
+    "gamma_Pmax_pct_C": null,
+    "estado": "No identificables con los puntos nominales a una sola temperatura. Referencias externas separadas en hipotesis_modelo_preliminar."
+  },
+  "hipotesis_modelo_preliminar": {
+    "estado": "Hipotesis de simulacion; no son datos adicionales leidos de la etiqueta.",
+    "Ns": 36,
+    "numero_diodos_bypass": 2,
+    "celdas_por_subcadena": [18, 18],
+    "conexion": "Dos subcadenas en serie, cada una con un diodo bypass en antiparalelo.",
+    "fundamento": "El catalogo de la familia SFM85W-100W muestra 36 celdas y 2 bypass en su columna SFM100W. Una ficha original Singfo de otros modulos monocristalinos de 36 celdas tambien indica 2 bypass. La division igual 18+18 es una eleccion del modelo, no un cableado verificado del SFM85W.",
+    "Voc_por_celda_V": 0.5972222222222222,
+    "Vmp_por_celda_V": 0.48888888888888893,
+    "disposicion_geometrica": "No determinada; no confundir una matriz visual de celdas con su conexion electrica.",
+    "n_diodo_base": 1.0,
+    "n_diodo_sensibilidad": [1.0, 1.1, 1.2],
+    "temperatura_ajuste_nominal_C": 25.0,
+    "irradiancia_ajuste_nominal_Wm2": 1000.0,
+    "termicos_de_referencia": {
+      "estado": "Referencia del fabricante para SFM135W-36/6 a SFM155W-36/6; NO coeficientes confirmados del SFM85W.",
+      "alpha_Isc_pct_C": 0.045,
+      "beta_Voc_pct_C": -0.34,
+      "gamma_Pmax_pct_C": -0.47,
+      "alpha_Isc_A_C_si_se_adopta": 0.0023985,
+      "beta_Voc_V_C_si_se_adopta": -0.0731,
+      "gamma_Pmax_W_C_si_se_adopta": -0.3995,
+      "NOCT_C_referencia": 45,
+      "NOCT_tolerancia_C": 2,
+      "aplicados_al_ajuste_nominal": false,
+      "fuente": "https://www.enf.com.cn/Product/pdf/Crystalline/502a072d4d1c4.pdf",
+      "paginas": [1, 2]
+    },
+    "limite": "Los puntos Voc, Isc y MPP permiten ajustar un modelo con n fijado. No determinan univocamente n, numero de celdas, conexion bypass ni coeficientes termicos."
+  },
+  "mediciones_contextuales": {
+    "fecha": "2026-08-31",
+    "Voc_V": 19.94,
+    "V_entrada_controlador_V": 19.79,
+    "I_operacion_A": 0.04,
+    "P_operacion_W": 0.7916,
+    "condicion": "Cielo nublado, panel limpio, controlador en flotacion",
+    "irradiancia_medida_Wm2": null,
+    "uso": "Contexto experimental; no se usan 0.04 A como Isc ni 0.79 W como Pmax. No es una curva I-V ni validacion en STC."
+  },
+  "termografia": {
+    "T_referencia_C": 33.5,
+    "T_max_C": 35.2,
+    "delta_T_C": 1.7,
+    "observacion": "Aproximadamente homogenea en la imagen; no prueba por si sola ausencia de degradacion electrica."
+  },
+  "fuentes_locales": {
+    "reporte": "documentacion-sfa-techlab/reportes/2026-1/setiembre_semana_1/reporte.pdf",
+    "reporte_sha256": "e2e797fdb0618c98e83c236d646214d5efd732a3f6717e881ca53161ad43ae8b",
+    "pagina_relevante": 2,
+    "imagen_termica": "documentacion-sfa-techlab/reportes/2026-1/setiembre_semana_1/figuras/termografia_uniforme.jpg",
+    "imagen_sha256": "3a73fe0d6f0fd3602c03583a9f6ef55b7120cd65c65ddc1c624a14af718ed130"
+  },
+  "referencia_catalogo": {
+    "url": "https://es.enfsolar.com/pv/panel-datasheet/crystalline/24387",
+    "titulo": "SFM 85W-100W",
+    "modelo_mostrado_actualmente": "SFM 100W",
+    "datos_familia_no_confirmados_para_SFM85W": {
+      "Ns": 36,
+      "bypass": 2,
+      "Voc_V": 21.6,
+      "Isc_A": 6.06,
+      "Vmp_V": 18.17,
+      "Imp_A": 5.51
+    },
+    "aplicados_a_nuevo_panel": false
+  },
+  "alcance_inicial": {
+    "curvas": 1200,
+    "grupos_ambientales": 300,
+    "curvas_por_clase": 300,
+    "clases": [
+      "saludable",
+      "sombreado_parcial",
+      "aumento_Rs",
+      "disminucion_Rsh"
+    ],
+    "reparto_por_grupos": {
+      "entrenamiento": 180,
+      "validacion": 60,
+      "prueba": 60
+    },
+    "curvas_por_particion": {
+      "entrenamiento": 720,
+      "validacion": 240,
+      "prueba": 240
+    },
+    "PCA": false,
+    "guardar_muestras_brutas": true,
+    "puntos_exportacion_base": 256,
+    "candidato_puntos_diagnostico": 50,
+    "seleccion_puntos": "Repetir estudio de error de area para el panel nuevo y evaluar clasificador antes de sustituir 256 por 50.",
+    "variacion_temperatura": "15 a 55 C. El modelo de Simscape usa como hipotesis los coeficientes termicos de referencia definidos arriba.",
+    "representaciones": [
+      "descriptores",
+      "curva",
+      "rp",
+      "gadf"
+    ],
+    "hiperparametros_y_familia_final": "Se reevaluan para el nuevo panel; no asumir exactitud ni peso de modelo iguales al Tensite."
+  },
+  "faltantes_prioritarios": [
+    "Contrastar posteriormente la topologia 36 celdas / 2 subcadenas con el modulo fisico o su ficha exacta; mientras tanto se conserva como hipotesis explicita de sombreado.",
+    "Contrastar la hipotesis termica con coeficientes especificos del SFM85W o barridos a distintas temperaturas e irradiancia controlada."
+  ],
+  "no_bloquean_primera_version_nominal": [
+    "Dimensiones y peso.",
+    "NOCT, si Tmod se fija como entrada en lugar de estimarse desde temperatura ambiente.",
+    "Tolerancia de potencia, si la primera version es nominal."
+  ],
+  "validacion_experimental_pendiente": [
+    "Curva I-V completa bajo condicion conocida.",
+    "Irradiancia y temperatura del modulo registradas junto al barrido.",
+    "Caracterizacion de adquisicion y errores de medicion."
+  ],
+  "adaptaciones_identificadas": [
+    "Parametrizacion y arquitectura del modelo Simulink.",
+    "Generador de 300 grupos y 1200 curvas en carpeta nueva.",
+    "Rango final de barrido segun Voc y condiciones de temperatura.",
+    "Normalizacion y modelos entrenados con el nuevo lote.",
+    "Amplitud de ruido de corriente: reemplazar referencia fija de 5.81 A por la Isc confirmada del Singfo.",
+    "Evaluacion de robustez con 240 curvas de prueba en lugar de 480.",
+    "Estudio de puntos compatible con 1200 curvas en lugar de los chequeos fijos de 2400.",
+    "Exportacion C del nuevo modelo y nueva comprobacion de equivalencia/memoria en ESP32."
+  ],
+  "seguimiento_simulacion": {
+    "verificacion_piloto": "verificacion_piloto.csv",
+    "progreso": "datos_1200/progreso.txt",
+    "mat": "datos_1200/curvas.mat"
+  }
+}

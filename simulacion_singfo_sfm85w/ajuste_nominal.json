@@ -1,0 +1,128 @@
+{
+  "panel": {
+    "fabricante": "Singfo Solar",
+    "modelo": "SFM85W",
+    "sistema": "SFA 2 del CTIC",
+    "Pnom_W": 85,
+    "aclaracion_usuario": "Powermaxi fue error de transcripcion de la palabra porque; no es otra marca."
+  },
+  "datos_nominales": {
+    "Voc_V": 21.5,
+    "Isc_A": 5.33,
+    "Vmp_V": 17.6,
+    "Imp_A": 4.83,
+    "estado": "confirmados: el usuario indica que transcribio directamente la etiqueta del panel",
+    "fuente": "Etiqueta del modulo fisico SFM85W, lectura directa comunicada por el usuario el 2026-11-29.",
+    "Pmp_producto_W": 85.00800000000001,
+    "FF_desde_Pnom": 0.7417426589292727,
+    "FF_desde_Vmp_Imp": 0.7418124700030543,
+    "Rmp_ohm": 3.6438923395445135,
+    "condiciones_STC": "25 C y 1000 W/m2 como interpretacion nominal habitual, pendiente contrastar con etiqueta/ficha"
+  },
+  "metodo": "Un diodo; n fijado; Isc, Voc, MPP y dP/dV=0",
+  "condiciones": {
+    "temperatura_C": 25.0,
+    "irradiancia_Wm2": 1000.0
+  },
+  "ajuste_base": {
+    "Ns_supuesto": 36,
+    "n_fijado": 1.0,
+    "a_V": 0.9249328483590906,
+    "Iph_A": 5.347536447619523,
+    "I0_A": 4.057204603915049e-10,
+    "Rs_modulo_ohm": 0.23849780959621064,
+    "Rsh_modulo_ohm": 72.48864990008896,
+    "residuo_maximo_A": 4.9960036108132044e-15,
+    "comprobacion_independiente": {
+      "Voc_V": 21.49999999999971,
+      "Isc_A": 5.329999999999999,
+      "Vmp_V": 17.60000000085942,
+      "Imp_A": 4.829999999764148,
+      "Pmp_W": 85.00800000000001,
+      "diferencias_respecto_etiqueta": {
+        "Voc_V": -2.913225216616411e-13,
+        "Isc_A": -8.881784197001252e-16,
+        "Vmp_V": 8.594192024702352e-10,
+        "Imp_A": -2.3585222663768945e-10
+      },
+      "monotonia_y_concavidad": "correctas en 301 puntos"
+    }
+  },
+  "sensibilidad_al_n_supuesto": [
+    {
+      "Ns_supuesto": 36,
+      "n_fijado": 1.0,
+      "a_V": 0.9249328483590906,
+      "Iph_A": 5.347536447619523,
+      "I0_A": 4.057204603915049e-10,
+      "Rs_modulo_ohm": 0.23849780959621064,
+      "Rsh_modulo_ohm": 72.48864990008896,
+      "residuo_maximo_A": 4.9960036108132044e-15,
+      "comprobacion_independiente": {
+        "Voc_V": 21.49999999999971,
+        "Isc_A": 5.329999999999999,
+        "Vmp_V": 17.60000000085942,
+        "Imp_A": 4.829999999764148,
+        "Pmp_W": 85.00800000000001,
+        "diferencias_respecto_etiqueta": {
+          "Voc_V": -2.913225216616411e-13,
+          "Isc_A": -8.881784197001252e-16,
+          "Vmp_V": 8.594192024702352e-10,
+          "Imp_A": -2.3585222663768945e-10
+        },
+        "monotonia_y_concavidad": "correctas en 301 puntos"
+      }
+    },
+    {
+      "Ns_supuesto": 36,
+      "n_fijado": 1.1,
+      "a_V": 1.0174261331949996,
+      "Iph_A": 5.34317763598461,
+      "I0_A": 3.3739434165221795e-09,
+      "Rs_modulo_ohm": 0.1991338357282631,
+      "Rsh_modulo_ohm": 80.54432868172799,
+      "residuo_maximo_A": 5.329070518200751e-15,
+      "comprobacion_independiente": {
+        "Voc_V": 21.500000000000004,
+        "Isc_A": 5.33,
+        "Vmp_V": 17.600000038437376,
+        "Imp_A": 4.82999998945187,
+        "Pmp_W": 85.00800000000542,
+        "diferencias_respecto_etiqueta": {
+          "Voc_V": 3.552713678800501e-15,
+          "Isc_A": 0.0,
+          "Vmp_V": 3.843737417241755e-08,
+          "Imp_A": -1.0548130369159026e-08
+        },
+        "monotonia_y_concavidad": "correctas en 301 puntos"
+      }
+    },
+    {
+      "Ns_supuesto": 36,
+      "n_fijado": 1.2,
+      "a_V": 1.1099194180309087,
+      "Iph_A": 5.339491733644835,
+      "I0_A": 1.9729426480908525e-08,
+      "Rs_modulo_ohm": 0.16117552867315063,
+      "Rsh_modulo_ohm": 90.50692806227194,
+      "residuo_maximo_A": 1.3322676295501878e-14,
+      "comprobacion_independiente": {
+        "Voc_V": 21.5,
+        "Isc_A": 5.329999999999999,
+        "Vmp_V": 17.600000049486997,
+        "Imp_A": 4.829999986419181,
+        "Pmp_W": 85.00799999999978,
+        "diferencias_respecto_etiqueta": {
+          "Voc_V": 0.0,
+          "Isc_A": -8.881784197001252e-16,
+          "Vmp_V": 4.9486995834513436e-08,
+          "Imp_A": -1.3580819135938782e-08
+        },
+        "monotonia_y_concavidad": "correctas en 301 puntos"
+      }
+    }
+  ],
+  "advertencia_identificacion": "Distintos valores de n reproducen la misma etiqueta. Los valores Rs, Rsh, Iph e I0 son parametros estimados del modelo, no mediciones del panel. Este ajuste no identifica bypass ni coeficientes termicos y no valida el sombreado parcial.",
+  "curvas_dataset_generadas": 0,
+  "clasificadores_entrenados": 0
+}

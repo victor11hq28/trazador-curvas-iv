@@ -1,4 +1,6 @@
 function generar_dataset_tensite(E, parametros, diodos, dest)
+% Sin argumentos prepara 2400 curvas nuevas en datos_2400.
+% Las 1200 curvas anteriores permanecen en datos; no se reutilizan en este lote.
 
 raiz = fileparts(fileparts(mfilename('fullpath')));
 addpath(raiz, fullfile(raiz, 'utilidades'));
@@ -6,7 +8,7 @@ m = 'Tensite_EM200PH';
 load_system(fullfile(raiz, [m '.slx']));
 
 w = get_param(m, 'ModelWorkspace');
-if nargin < 4, dest = fullfile(raiz, 'datos'); end
+if nargin < 4, dest = fullfile(raiz, 'datos_2400'); end
 if nargin < 1, E = escenarios_tensite(dest); end
 if nargin < 2, parametros = {evalin(w, 'p')}; end
 if nargin < 3, diodos = {evalin(w, 'bypass')}; end
@@ -74,7 +76,7 @@ else
         brutas = cell(N, 1);
         generacion = cell(N, 1);
         P = V;
-        metadata.semilla = 20261102;
+        metadata.semilla = 20261112;
         metadata.p = parametros{1};
         metadata.bypass = diodos{1};
         save(archivo, 'escenarios', 'completadas', 'brutas', 'generacion', ...
