@@ -30,9 +30,9 @@ El trazador varía la carga del módulo y registra tensión y corriente para obt
 
 | Integrante | Rol | Responsabilidades |
 | --- | --- | --- |
-| Hernán Arturo Rosado Silva | Arquitectura, electrónica y diseño mecánico | Definir la arquitectura del trazador y diseñar la etapa de potencia, los circuitos de medición y control, la carcasa y el montaje mecánico, considerando las normas aplicables. |
-| Pedro Franco Carbajal Soto | Firmware del ESP32 y control del barrido | Explicar cómo el ESP32 recibe órdenes por Bluetooth LE, selecciona la rama según la pendiente de la curva, mide tensión y corriente, controla las cargas y transmite los 50 puntos con los datos ambientales o informa de un error. |
-| Victor Huaytalla Quicaño | Aplicación web, simulación y diagnóstico | Explicar cómo la aplicación se conecta al ESP32 por Bluetooth LE, recibe los datos y muestra la curva I–V y el diagnóstico. Presentar las simulaciones y comparar los modelos de aprendizaje automático para detectar anomalías. |
+| Hernán Arturo Rosado Silva | Arquitectura, electrónica y diseño mecánico | Definir la arquitectura del trazador y diseñar la etapa de potencia, el sistema de medición y control, la carcasa y el montaje mecánico, considerando las normas aplicables. |
+| Pedro Franco Carbajal Soto | Firmware del ESP32 y control del barrido | Explicar cómo el ESP32 selecciona la rama según la pendiente de la curva, mide tensión y corriente, controla las cargas y registra los 50 puntos del barrido junto con los datos ambientales. |
+| Victor Huaytalla Quicaño | Diagnóstico e inteligencia artificial | Estudiar los factores de diagnóstico y desarrollar algoritmos, simulaciones y modelos de aprendizaje automático para detectar anomalías. Diseñar la aplicación web para conectarse al ESP32. |
 
 ## Referencias 🔗
 
